@@ -14,7 +14,7 @@ o la que diga la persona):
 1. Lo que la persona pegue o cuente (puede ser dictado).
 2. **Wispr Flow**, si tiene el conector: la nota más reciente.
 3. **Notas de Gemini** u otra IA que toma notas, en Drive o en el correo: el documento de esa reunión de hoy.
-Dile en una línea qué nota has cogido («Cojo la nota de Wispr de "Portadas Enigmath", 11:00–11:45»). Si hay
+Dile en una línea qué nota has cogido («Cojo la nota de Wispr de "Visita a la escuela Montseny", 11:00–11:45»). Si hay
 dudas entre dos, pregunta cuál.
 Antes de seguir, comprueba que la reunión no esté ya apuntada (busca `(fuente: reunión <título> <fecha>)` en la
 bandeja, los estados y las fichas). Si ya está, dilo y para.

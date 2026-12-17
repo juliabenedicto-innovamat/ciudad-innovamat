@@ -16,18 +16,25 @@ Antes de nada, lee estos archivos (están junto a esta skill, en la carpeta del 
 
 Habla en el idioma de la persona, claro y corto. Nada de jerga técnica.
 
-## Paso 0 · Bienvenida y tres preguntas rápidas (para que sea divertido)
-Dos líneas: «Bienvenida a la ciudad de brains. Primero tres preguntas rápidas; luego miro en qué trabajas y te
+## Paso 0 · Bienvenida y cuatro preguntas rápidas (para que sea divertido)
+Si en la carpeta hay un `mi-contexto.md` (el que se pide por Slack antes de la mudanza), léelo primero y **sáltate
+las preguntas que ya conteste**: solo confírmalas en una línea («Te tengo como … ¿sigue bien?»).
+Dos líneas: «Bienvenida a la ciudad de brains. Primero cuatro preguntas rápidas; luego miro en qué trabajas y te
 monto tu casa. No cambio nada sin tu sí.» Después, **una pregunta cada vez** (con tu herramienta de preguntas si
 la hay):
 1. **¿En qué idioma quieres tu ciudad?** Catalán · Castellano · Euskera · Italiano · Inglés · Portugués de Brasil
    · Español latino · Otro. Desde aquí, **todo** (preguntas, casa, parte, órdenes, borradores para ella) va en
    ese idioma. Guarda el código: `ca`, `es`, `eu`, `it`, `en`, `pt`, `es-419` u otro.
-2. **Elige tu avatar.** Abre la galería con `open "<carpeta del plugin>/plantilla/avatares.html"` (en Cowork o si
-   no puedes abrir archivos, enséñale las imágenes `plantilla/img/avatar-1.jpg` … `avatar-9.jpg`) y pregunta
-   «¿Cuál eres? (1–9)». Si ninguno le representa, que lo describa (tono de piel, pelo, ropa): usa el más parecido
-   y apúntalo como `idea · para el equipo` («avatar nuevo: …») para que Júls lo dibuje.
-3. **¿Cómo quieres que te llame la ciudad?** (su nombre corto o mote).
+2. **¿Cómo te llamas?** Nombre y apellido (para la casa y las fichas) y, si quiere, cómo prefiere que le llame
+   la ciudad (nombre corto o mote). En la cabecera de la casa sale «Nombre Apellido · rol».
+3. **¿Cómo es tu avatar?** Abre la galería con `open "<carpeta del plugin>/plantilla/avatares.html"` (en Cowork o
+   si no puedes abrir archivos, enséñale `plantilla/img/avatar-1.webp` … `avatar-9.webp`) y pregunta «¿Cuál se
+   parece más a ti? (1–9) Y si quieres uno propio, descríbete: piel, pelo (largo, color, rizado…), gafas, ropa que
+   llevas siempre». Usa el más parecido ya y, si se ha descrito, apúntalo como `idea · para el equipo`
+   («avatar nuevo para <nombre>: …») con su descripción literal para que Júls lo dibuje con el mismo estilo.
+4. **¿Con qué equipos trabajas más?** Enséñale la lista de edificios de `ciudad.md` (nombre + qué hace, en una
+   línea) y que elija 2–5. Si ya lo deduces de su calendario, propónlos («Por tus reuniones: Producto, Learning y
+   Supply. ¿Te cuadra?»). Salen en su mapa como edificios (`equipo-<id>`), con sus personas y sus temas.
 Recuérdale que puede dar feedback en cualquier momento con el botón 💬 de su casa o con `/ciudad:feedback`.
 
 ## Paso 1 · Mirar lo que ya tiene (solo leer, sin preguntar)
@@ -83,8 +90,8 @@ una lista numerada corta):
    reuniones y sus documentos; dilo con gracia, como una ficha de personaje).
 2. **Tu edificio o edificios:** uno principal y, si su trabajo lo pide, uno o dos más (por ejemplo, alguien que
    cubre a otra persona unos meses). Si alguno tiene fecha de fin o de cambio, apúntala.
-3. **Equipos con los que trabajas más:** 2–5 edificios, según su calendario. «Por tus reuniones, tu día a día es
-   con… ¿te cuadra o falta alguno?»
+3. **Equipos con los que trabajas más:** los del paso 0 (confírmalos si el calendario dice otra cosa). Para cada
+   equipo, las 2–4 personas con las que más se reúne (salen al tocar el edificio en su mapa).
 4. **Cada proyecto con su edificio y prioridad** (1–3): la prioridad sale de fechas próximas, reuniones y quién
    espera algo. Di el porqué en pocas palabras.
 5. **Dónde va su bandeja:** si ya tiene una lista de tareas (una hoja, Notion, To Do, una nota…), propón **dejarla
@@ -108,8 +115,9 @@ una lista numerada corta):
 - `archivo/PARA-ARCHIVAR.md` con lo que la persona dijo que sobra. **No muevas nada.**
 - `diario/`.
 - **La casa visual** (los dos modos): copia `plantilla/casa.html` y `plantilla/img/` a `<su casa>/casa/` y
-  escribe `casa/datos.js` con el formato de `casa.md` (idioma, persona con avatar, proyectos con su tipo de casa
-  y color, tareas, agenda de hoy, personas con contacto y lo que os debéis). Luego **crea su página en Claude**
+  escribe `casa/datos.js` con el formato de `casa.md` (idioma, nombre y apellido, rol, avatar, equipos como
+  edificios con sus personas, proyectos con su tipo de casa y color, tareas, agenda de hoy con enlaces de Calendar,
+  Meet, notas y personas, y lo que os debéis). Prueba que se ve: ábrela antes de crear la página. Luego **crea su página en Claude**
   como dice «La página de la casa en Claude» en `casa.md` y dale el enlace: «Esta es tu casa. Ábrela también en el
   móvil con el mismo enlace». Si no hay conector de artifacts: `open "<su casa>/casa/casa.html"`.
 
