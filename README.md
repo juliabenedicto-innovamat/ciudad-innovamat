@@ -3,7 +3,7 @@
 Plugin de Claude para el piloto de la ciudad de brains de Innovamat.
 
 ## Instalar (pestaña Code de la app de Claude)
-1. Escribe: `/plugin marketplace add <dirección que te pase Júls>`
+1. Escribe: `/plugin marketplace add juliabenedicto-innovamat/ciudad-innovamat`
 2. Escribe: `/plugin install ciudad@ciudad-innovamat`
 3. Abre una sesión en una carpeta vacía (por ejemplo `Documentos/ciudad`) y escribe: `/ciudad:mudanza`
 
