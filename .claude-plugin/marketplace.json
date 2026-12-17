@@ -1,0 +1,11 @@
+{
+  "name": "ciudad-innovamat",
+  "owner": { "name": "Júls (Innovamat)" },
+  "plugins": [
+    {
+      "name": "ciudad",
+      "source": "./plugins/ciudad",
+      "description": "Ciudad de brains de Innovamat: mudanza (onboarding), apuntar, parte, después de reunión, cierre y feedback del piloto"
+    }
+  ]
+}

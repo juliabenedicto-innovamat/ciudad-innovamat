@@ -1,0 +1,21 @@
+---
+name: cierre
+description: Cierre del día en la ciudad de brains - repasa lo hecho, actualiza el estado de los proyectos tocados y pasa lo pendiente a mañana por decisión, no por olvido. Úsala cuando diga "cierre", "cierro el día", "acabo por hoy", "tanco el dia", "/ciudad:cierre".
+---
+
+# Cierre del día
+
+Lee `../../plaza/casa.md`, el `CLAUDE.md` (o `ciudad.md`), la bandeja, `compromisos.md` y `diario/<hoy>.md`.
+
+1. **Qué ha pasado hoy:** mira lo marcado como hecho en la bandeja, las reuniones de hoy y, si la persona lo cuenta,
+   lo que haya hecho. Pregunta en UNA línea si hay algo más que quiera añadir.
+2. **Proyectos tocados:** actualiza su `estado.md` (Hecho, Pendiente, Siguiente paso). Máximo ~30 líneas por
+   archivo: si crece, resume lo viejo. No inventes avances.
+3. **Lo que queda:** enseña las tareas del parte de hoy que no se han hecho y pregunta, todo junto, qué hacer con
+   cada una: *mañana* · *otro día (fecha)* · *ya no hace falta*. Guarda la decisión.
+4. **Compromisos:** marca lo cumplido; si algo de «me deben» lleva más de una semana, propón un **borrador** de
+   recordatorio amable (nunca enviar).
+5. Escribe en `diario/<hoy>.md` la sección «Cierre» en 3–5 líneas.
+6. **Consejo de uso** (una línea, solo si aplica): si hay algo pesado pendiente (transcribir, revisar muchos
+   documentos), sugiere dejarlo lanzado ahora con el ordenador enchufado y sin dormirse.
+7. Termina con: «¿Algo que mejorar del brain hoy? → `/ciudad:feedback`».
