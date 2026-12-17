@@ -7,6 +7,8 @@ La crea `/ciudad:mudanza`. Todo son archivos de texto (Markdown). Nada sale de t
 ├── CLAUDE.md          ← quién eres en la ciudad: rol, país, edificio(s), equipos, proyectos, reglas (lo lee Claude siempre)
 ├── bandeja.md         ← lo que apuntas y lo que sale de reuniones, ya clasificado y etiquetado
 ├── compromisos.md     ← lo que debo y lo que me deben, con fecha y fuente
+├── personas/
+│   └── <nombre>.md    ← con quién trabajo: idioma, cómo prefiere que le escriba, temas pendientes
 ├── proyectos/
 │   └── <proyecto>/
 │       └── estado.md  ← hecho · pendiente · siguiente paso · decisiones (máx. ~30 líneas)
@@ -44,6 +46,18 @@ Tipos: `tarea` · `idea` · `decisión` · `debo` · `me deben` · `pregunta`. A
 ## Siguiente paso
 ## Decisiones (fecha · qué · fuente)
 ```
+
+### personas/<nombre>.md
+```
+# <Nombre> · <rol o equipo>
+- Idioma conmigo: <castellano | catalán | inglés | …> · (fuente)
+- Cómo prefiere que le escriba: <Slack, correo, corto…>
+## Temas pendientes
+- [ ] <qué> · <debo yo | me debe> · <proyecto> · (fuente: reunión <título> <fecha>)
+## Historial (una línea por reunión)
+- <fecha> · <reunión> · <lo importante en una línea>
+```
+Solo lo de trabajo. Nunca evaluaciones, salud, salarios ni lo que te contaron en privado.
 
 ### Nombres
 Carpetas sin espacios ni tildes, en minúsculas con guiones: `escuela-sant-jordi`, `campana-vuelta-al-cole`, `bloque-fracciones-9y`.

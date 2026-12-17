@@ -1,5 +1,8 @@
 {
   "name": "ciudad",
   "description": "Ciudad de brains de Innovamat: una plaza común, el edificio de tu equipo y tu casa. Skills: mudanza, apuntar, parte, despues-reunion, cierre, feedback.",
-  "author": { "name": "Júls (Innovamat)" }
+  "author": {
+    "name": "Júls (Innovamat)"
+  },
+  "version": "0.2.0"
 }

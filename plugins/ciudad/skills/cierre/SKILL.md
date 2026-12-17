@@ -8,7 +8,8 @@ description: Cierre del día en la ciudad de brains - repasa lo hecho, actualiza
 Lee `../../plaza/casa.md`, el `CLAUDE.md` (o `ciudad.md`), la bandeja, `compromisos.md` y `diario/<hoy>.md`.
 
 1. **Qué ha pasado hoy:** mira lo marcado como hecho en la bandeja, las reuniones de hoy y, si la persona lo cuenta,
-   lo que haya hecho. Pregunta en UNA línea si hay algo más que quiera añadir.
+   lo que haya hecho. Si hay alguna reunión de hoy sin apuntar (no hay `(fuente: reunión …)` de ella), propón
+   pasarla ahora por `/ciudad:despues-reunion`. Pregunta en UNA línea si hay algo más que quiera añadir.
 2. **Proyectos tocados:** actualiza su `estado.md` (Hecho, Pendiente, Siguiente paso). Máximo ~30 líneas por
    archivo: si crece, resume lo viejo. No inventes avances.
 3. **Lo que queda:** enseña las tareas del parte de hoy que no se han hecho y pregunta, todo junto, qué hacer con

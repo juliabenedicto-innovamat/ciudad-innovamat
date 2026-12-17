@@ -91,6 +91,9 @@ una lista numerada corta):
 - La bandeja (`bandeja.md`, o la suya de fuera): lo futuro como `idea` y lo pendiente como `tarea`, ya etiquetado.
   Si su bandeja está fuera y no puedes escribir allí, deja las líneas en el resumen para que las copie.
 - `compromisos.md` con lo que debe o le deben (con fuente), si hay algo claro.
+- `personas/` con una ficha corta (plantilla de `casa.md`) para las 5–10 personas con las que más se reúne,
+  solo con lo que sepas con fuente: rol, idioma (si se deduce de sus correos o mensajes; si no, «¿?») y temas
+  pendientes. Si ya tiene fichas de personas en otro sitio, no las copies: apunta dónde están.
 - `archivo/PARA-ARCHIVAR.md` con lo que la persona dijo que sobra. **No muevas nada.**
 - `diario/`.
 
@@ -98,7 +101,7 @@ una lista numerada corta):
 - Quién es, edificio(s) y equipos.
 - La lista de proyectos validada: proyecto · su carpeta · edificio · estado · prioridad. Y la de «para archivar».
 - Tabla «tu carpeta → pieza de la ciudad» (CLAUDE.md, estados, bandeja, compromisos, diario, archivo, lo común).
-- **Dónde está cada pieza** cuando vive fuera (por ejemplo, «Bandeja: hoja X, pestaña Y»). Las demás skills de
+- **Dónde está cada pieza** cuando vive fuera (por ejemplo, «Bandeja: hoja X, pestaña Y», «Personas: carpeta Z»). Las demás skills de
   `ciudad` leen este archivo para saber dónde escribir.
 - **Qué skill manda:** si tiene skills propias que hacen lo mismo que las de `ciudad` (apuntar, parte, cierre,
   después de reunión…), una tabla «para… usa… en vez de…». Por defecto mandan las suyas; las `/ciudad:…` quedan

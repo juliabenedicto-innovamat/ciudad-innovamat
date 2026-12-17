@@ -24,7 +24,7 @@ Lo común (el edificio del equipo y la plaza) lo leen otras personas, también d
 
 **Nunca sube:**
 - Datos de alumnos o familias.
-- Datos personales de compañeros: evaluaciones, feedback, salud, salarios, conversaciones de 1:1.
+- Datos personales de compañeros: evaluaciones, feedback, salud, salarios, conversaciones de 1:1. Tu carpeta `personas/` es solo tuya: nunca sube.
 - Clientes identificables con importes, negociaciones o contratos.
 - Márgenes, precios internos, cifras de planes y presupuestos.
 - Credenciales, claves o enlaces privados.

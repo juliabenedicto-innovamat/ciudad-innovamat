@@ -17,8 +17,8 @@ Si una fuente no está conectada, sigue sin ella y dilo en una línea al final.
 
 ## El parte (corto, para leer en 1 minuto)
 1. **Lo que no puede fallar hoy** (máx. 3), cada uno con su porqué en media línea.
-2. **Reuniones:** hora · con quién · qué llevar (1–2 puntos sacados del estado del proyecto y los compromisos con
-   esas personas).
+2. **Reuniones:** hora · con quién · qué llevar (1–2 puntos sacados del estado del proyecto, los compromisos y
+   los temas pendientes de la ficha de cada persona en `personas/`). Si la ficha dice otro idioma, recuérdalo.
 3. **Debo** (lo que vence hoy o está vencido) y **me deben** (lo que lleva más de 3 días esperando).
 4. **Para los huecos:** 3–5 tareas de la bandeja agrupadas por dónde: *móvil* · *coche* (se pueden hacer hablando)
    · *ordenador*. Si hay alguna `pensar` sin hueco reservado, propón reservarlo (solo con su «sí»).
