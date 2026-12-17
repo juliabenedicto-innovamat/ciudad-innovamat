@@ -26,6 +26,6 @@ Si una fuente no está conectada, sigue sin ella y dilo en una línea al final.
    la bandeja etiquetados). Si alguno se contesta en dos líneas, ofrece un **borrador** (nunca enviar).
 
 Guarda el parte en `diario/AAAA-MM-DD.md` (sección «Parte»). Después **rehaz `casa/datos.js`** (formato en
-`casa.md`) con el parte, la agenda de hoy y las tareas de la bandeja, y ofrece abrir la casa:
-`open "<su casa>/casa/casa.html"`. Todo en el idioma de su ciudad (`idioma` en `CLAUDE.md` o `ciudad.md`). Si la persona dice que va en coche o lo pide en audio,
+`casa.md`) con el parte, la agenda de hoy y las tareas de la bandeja, y actualiza su página en Claude como dice «La página de la casa en Claude» en `casa.md`.
+Termina con el enlace a la página (o, si no tiene, `open "<su casa>/casa/casa.html"`). Todo en el idioma de su ciudad (`idioma` en `CLAUDE.md` o `ciudad.md`). Si la persona dice que va en coche o lo pide en audio,
 escríbelo para ser escuchado: frases cortas, sin tablas ni símbolos.

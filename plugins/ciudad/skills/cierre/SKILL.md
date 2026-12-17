@@ -22,5 +22,9 @@ Lee `../../plaza/casa.md`, el `CLAUDE.md` (o `ciudad.md`), la bandeja, `compromi
 7. Termina con: «¿Algo que mejorar del brain hoy? → `/ciudad:feedback`».
 
 ## La casa visual
-Si la casa tiene `casa/datos.js`, rehazlo al final (formato en `../../plaza/casa.md`) para que la página
-refleje lo que acabas de guardar. Escribe siempre en el idioma de su ciudad.
+1. **Antes de nada**, si la casa tiene página en Claude, lee la colección `acciones` de la página (`db_list`).
+   Cada documento es una tarea que la persona marcó desde la página: `hecho` → márcala hecha en la bandeja;
+   `manana` → pásala al parte de mañana; `descartada` → muévela a «Descartado» con la fecha. Dile en una línea qué
+   has recogido. Después borra esos documentos (`db_write` con delete) para no aplicarlos dos veces.
+2. Al final, rehaz `datos.js` y actualiza la página como dice «La página de la casa en Claude» en
+   `../../plaza/casa.md`. Escribe siempre en el idioma de su ciudad.

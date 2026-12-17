@@ -97,3 +97,17 @@ window.CASA={
 
 ### Nombres
 Carpetas sin espacios ni tildes, en minúsculas con guiones: `escuela-sant-jordi`, `campana-vuelta-al-cole`, `bloque-fracciones-9y`.
+
+### La página de la casa en Claude (una por persona)
+La casa se ve en una **página de Claude** (artifact) solo suya: se abre en el ordenador y en el móvil.
+Los `.md` siguen siendo la fuente de verdad; la página solo los enseña.
+- **Crear (mudanza):** con el conector de artifacts, publica `casa/casa.html` como `index.html`, `casa/datos.js`
+  e `img/*.jpg` (solo el avatar y las casas que use). Título: «La ciudad de <nombre>», icono `home`.
+  Después, declara la base de datos: `capabilities: {db: {rules: [{path: "acciones", read: "admin", write: "admin"}]}}`.
+  Apunta en `CLAUDE.md` (o `ciudad.md`): `Página de la casa: <url> · slug <slug>`.
+- **Actualizar (parte, apuntar, después de reunión, cierre):** rehaz `casa/datos.js`, mira la versión con
+  `get_artifact` y vuelve a publicar **solo** `datos.js` (el resto se queda). Da el enlace a la persona.
+- **Botones de la página** (Hecho, Mañana, No hace falta) se guardan en la colección `acciones` de la página:
+  un documento por tarea `{estado: hecho|manana|descartada, cuando}`. Los recoge el cierre.
+- Nunca la compartas con nadie: es privada. Si no hay conector de artifacts, abre `casa/casa.html` en local.
+

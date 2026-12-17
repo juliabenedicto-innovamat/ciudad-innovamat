@@ -23,17 +23,14 @@ button,input,textarea{font:inherit;color:inherit}
 .btn{font:600 15px Fredoka,sans-serif;background:var(--card);border:3px solid var(--line);border-radius:12px;box-shadow:3px 3px 0 var(--line);padding:8px 14px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink)}
 .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
 .btn.y{background:var(--yellow);color:#1d1a17}.btn.b{background:var(--blue);color:#fff}.btn.g{background:var(--green);color:#fff}.btn.q{color:var(--soft)}
-.wrap{max-width:1360px;margin:0 auto;padding:14px max(2.4vw,12px) 90px;display:grid;gap:16px}
+.wrap{max-width:1360px;margin:0 auto;padding:8px max(2.4vw,10px) 90px;display:grid;gap:12px}
 /* cabecera */
 .head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.head h1{font-size:clamp(24px,3vw,34px)}
-.head .up{margin-left:auto;font-size:14px;color:var(--soft)}
+.me{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--soft)}.me img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid var(--line);background:var(--card)}.me b{font:600 15px Fredoka,sans-serif;color:var(--ink)}
+.head .up{margin-left:auto;font-size:13px;color:var(--soft)}
 /* franja del día */
 .day{display:grid;gap:14px;padding:14px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:900px){.day{grid-template-columns:110px minmax(0,1.6fr) minmax(0,1fr)}}
-.av{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
-.av img{width:96px;height:96px;object-fit:cover;border-radius:50%;border:3px solid var(--line);background:var(--bg)}
-.av b{font:600 16px Fredoka,sans-serif}.av span{font-size:13px;color:var(--soft)}
+@media(min-width:900px){.day{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
 .when{font-size:14px;color:var(--soft);margin-bottom:4px}.when.old{color:var(--red);font-weight:700}
 .parte ul{margin:0;padding-left:18px;display:grid;gap:3px}
 .parte li::marker{color:var(--red)}
@@ -116,12 +113,11 @@ dialog textarea{width:100%;min-height:110px;border:3px solid var(--line);border-
 <body>
 <div class="wrap">
   <header class="head">
-    <h1 id="ttl">Mi ciudad</h1>
+    <span class="me" id="av"></span>
     <span class="up" id="up"></span>
   </header>
 
   <section class="pc day" id="day">
-    <div class="av" id="av"></div>
     <div class="parte"><div class="when" id="pwhen"></div><ul id="plist"></ul><div class="owe" id="owe"></div></div>
     <div class="ag"><div class="when" id="awhen"></div><div id="alist"></div><div class="leg" id="aleg"></div></div>
   </section>
@@ -257,6 +253,11 @@ const P=C.proyectos||[],T=C.tareas||[];
 const proj=id=>P.find(p=>p.id===id)||{n:id||'—',color:'#9a948a'};
 const store=(()=>{try{return JSON.parse(localStorage.getItem('ciudad-local')||'{}')}catch(e){return {}}})();
 const save=()=>{try{localStorage.setItem('ciudad-local',JSON.stringify(store))}catch(e){}};
+/* En la página de Claude, los botones se guardan en la base de datos de la página: el cierre los lee. */
+let DB=null;
+const saveOne=(id,v)=>{save();if(DB)DB.collection('acciones').doc(id).set({estado:v,cuando:new Date().toISOString()}).catch(()=>{})};
+const hookDb=async()=>{try{if(!window.claude?.use)return;const db=await claude.use('db');if(!db)return;DB=db;
+ db.collection('acciones').onSnapshot(q=>{let ch=false;q.docs.forEach(d=>{const v=d.data()?.estado;if(v&&store[d.id]!==v){store[d.id]=v;ch=true}});if(ch){save();drawMap();drawInbox()}},()=>{})}catch(e){}};
 const stateOf=t=>store[t.id]||t.tipo;
 const waits=t=>['decidir','hacer','ok'].includes(stateOf(t));
 const toast=m=>{const e=$('toast');e.textContent=m;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3500)};
@@ -277,9 +278,9 @@ const perCard=x=>`<div class="per"><div class="nm"><b>${esc(x.n)}</b><small>${es
 /* ===== cabecera y franja del día ===== */
 const per=C.persona||{};
 document.documentElement.lang=(C.idioma||'es').slice(0,2);
-$('ttl').textContent=`${L.city} ${per.nombre||''}`;document.title=$('ttl').textContent;
+document.title=`${L.city} ${per.nombre||''}`;
 $('up').textContent=C.actualizado?`${L.up} ${C.actualizado}`:'';
-$('av').innerHTML=`<img src="img/${esc(per.avatar||'avatar-1')}.jpg" alt=""><b>${esc(per.nombre||'')}</b><span>${esc(per.rol||'')}</span>`;
+$('av').innerHTML=`<img src="img/${esc(per.avatar||'avatar-1')}.jpg" alt=""><span><b>${esc(per.nombre||'')}</b> · ${esc(per.rol||'')}</span>`;
 const pt=C.parte||{};
 $('pwhen').textContent=`${pt.tipo==='cierre'?L.parteN:L.parteM}${pt.hora?' · '+pt.hora:''}`;
 if(pt.fecha&&pt.fecha<today){$('pwhen').textContent=`${L.old} ${pt.fecha}`;$('pwhen').classList.add('old')}
@@ -332,7 +333,7 @@ $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b
 $('filt').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){flt=b.dataset.f;drawInbox()}});
 $('cards').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const t=T.find(x=>x.id===b.dataset.id);if(!t)return;
  store[t.id]=({hecho:'hecho',no:'descartada',later:'manana'})[b.dataset.a];
- save();toast(L.local);drawMap();drawInbox()});
+ saveOne(t.id,store[t.id]);toast(L.local);drawMap();drawInbox()});
 /* ===== habitaciones ===== */
 const dlg=$('dlg');$('dlgx').textContent=L.close;$('dlgx').onclick=()=>dlg.close();
 const ROOM={
@@ -351,7 +352,7 @@ $('fab').onclick=()=>{$('dlgc').innerHTML=`<h2>${L.fbT}</h2><p>${L.fbP}</p><text
 /* ===== arranque ===== */
 const firstTab=TABS.find(k=>T.some(t=>stateOf(t)===k))||'decidir';tab=firstTab;
 if(matchMedia('(max-width:700px)').matches)flt='movil';
-drawMap();drawInbox();
+drawMap();drawInbox();hookDb();
 }
 </script>
 </body>

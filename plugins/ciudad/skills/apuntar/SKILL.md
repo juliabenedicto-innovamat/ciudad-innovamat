@@ -48,5 +48,5 @@ Si dudaste en algo (proyecto o fecha), dilo en la misma línea con «¿?» para 
 No repitas el texto entero ni des explicaciones.
 
 ## La casa visual
-Si la casa tiene `casa/datos.js`, rehazlo al final (formato en `../../plaza/casa.md`) para que la página
-refleje lo que acabas de guardar. Escribe siempre en el idioma de su ciudad.
+Si la casa tiene página en Claude (o `casa/datos.js`), rehaz `datos.js` al final y actualiza la página como
+dice «La página de la casa en Claude» en `../../plaza/casa.md`. Escribe siempre en el idioma de su ciudad.

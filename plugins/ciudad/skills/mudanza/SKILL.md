@@ -109,7 +109,9 @@ una lista numerada corta):
 - `diario/`.
 - **La casa visual** (los dos modos): copia `plantilla/casa.html` y `plantilla/img/` a `<su casa>/casa/` y
   escribe `casa/datos.js` con el formato de `casa.md` (idioma, persona con avatar, proyectos con su tipo de casa
-  y color, tareas, agenda de hoy, compromisos, personas). Al terminar: `open "<su casa>/casa/casa.html"`.
+  y color, tareas, agenda de hoy, personas con contacto y lo que os debéis). Luego **crea su página en Claude**
+  como dice «La página de la casa en Claude» en `casa.md` y dale el enlace: «Esta es tu casa. Ábrela también en el
+  móvil con el mismo enlace». Si no hay conector de artifacts: `open "<su casa>/casa/casa.html"`.
 
 **Modo convivencia:** crea solo `ciudad.md` en la raíz (y la carpeta `casa/`), con:
 - Quién es, idioma de su ciudad, avatar, edificio(s) y equipos.
