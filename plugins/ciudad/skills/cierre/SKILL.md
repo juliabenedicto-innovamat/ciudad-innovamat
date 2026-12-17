@@ -20,3 +20,7 @@ Lee `../../plaza/casa.md`, el `CLAUDE.md` (o `ciudad.md`), la bandeja, `compromi
 6. **Consejo de uso** (una línea, solo si aplica): si hay algo pesado pendiente (transcribir, revisar muchos
    documentos), sugiere dejarlo lanzado ahora con el ordenador enchufado y sin dormirse.
 7. Termina con: «¿Algo que mejorar del brain hoy? → `/ciudad:feedback`».
+
+## La casa visual
+Si la casa tiene `casa/datos.js`, rehazlo al final (formato en `../../plaza/casa.md`) para que la página
+refleje lo que acabas de guardar. Escribe siempre en el idioma de su ciudad.

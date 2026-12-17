@@ -46,3 +46,7 @@ Para cada cosa (puede haber varias en un mismo mensaje: sepáralas):
 Una línea por cosa apuntada, así: `✓ Escuela Sant Jordi · tarea · pensar/ordenador/1 h+ · para el 20-dic`.
 Si dudaste en algo (proyecto o fecha), dilo en la misma línea con «¿?» para que lo corrija si quiere.
 No repitas el texto entero ni des explicaciones.
+
+## La casa visual
+Si la casa tiene `casa/datos.js`, rehazlo al final (formato en `../../plaza/casa.md`) para que la página
+refleje lo que acabas de guardar. Escribe siempre en el idioma de su ciudad.

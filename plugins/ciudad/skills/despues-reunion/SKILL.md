@@ -56,3 +56,7 @@ Pregunta una sola vez: «¿Lo guardo todo así? Puedes quitar o cambiar lo que q
   para tu edificio», tras comprobar la lista «qué sube y qué no» de `reglas.md`. En el piloto se guarda en la
   bandeja como `idea · para el equipo`.
 - Termina con una línea: qué has guardado y dónde.
+
+## La casa visual
+Si la casa tiene `casa/datos.js`, rehazlo al final (formato en `../../plaza/casa.md`) para que la página
+refleje lo que acabas de guardar. Escribe siempre en el idioma de su ciudad.

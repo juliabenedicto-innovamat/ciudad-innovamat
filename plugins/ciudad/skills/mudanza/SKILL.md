@@ -16,10 +16,19 @@ Antes de nada, lee estos archivos (están junto a esta skill, en la carpeta del 
 
 Habla en el idioma de la persona, claro y corto. Nada de jerga técnica.
 
-## Paso 0 · Presentación (2 líneas)
-«Voy a mirar en qué estás trabajando y te enseñaré tu lista de proyectos para que me digas si tiene sentido. Con
-eso te propongo cómo ordenarlo. No cambio nada sin que me digas que sí.» Recuérdale que puede dar feedback en
-cualquier momento con `/ciudad:feedback`.
+## Paso 0 · Bienvenida y tres preguntas rápidas (para que sea divertido)
+Dos líneas: «Bienvenida a la ciudad de brains. Primero tres preguntas rápidas; luego miro en qué trabajas y te
+monto tu casa. No cambio nada sin tu sí.» Después, **una pregunta cada vez** (con tu herramienta de preguntas si
+la hay):
+1. **¿En qué idioma quieres tu ciudad?** Catalán · Castellano · Euskera · Italiano · Inglés · Portugués de Brasil
+   · Español latino · Otro. Desde aquí, **todo** (preguntas, casa, parte, órdenes, borradores para ella) va en
+   ese idioma. Guarda el código: `ca`, `es`, `eu`, `it`, `en`, `pt`, `es-419` u otro.
+2. **Elige tu avatar.** Abre la galería con `open "<carpeta del plugin>/plantilla/avatares.html"` (en Cowork o si
+   no puedes abrir archivos, enséñale las imágenes `plantilla/img/avatar-1.jpg` … `avatar-9.jpg`) y pregunta
+   «¿Cuál eres? (1–9)». Si ninguno le representa, que lo describa (tono de piel, pelo, ropa): usa el más parecido
+   y apúntalo como `idea · para el equipo` («avatar nuevo: …») para que Júls lo dibuje.
+3. **¿Cómo quieres que te llame la ciudad?** (su nombre corto o mote).
+Recuérdale que puede dar feedback en cualquier momento con el botón 💬 de su casa o con `/ciudad:feedback`.
 
 ## Paso 1 · Mirar lo que ya tiene (solo leer, sin preguntar)
 Usa solo lo que esté disponible; si algo falla, sigue sin ello y dilo al final en una línea.
@@ -70,10 +79,12 @@ Espera su respuesta. **La lista que valide es la fuente de verdad** para todo lo
 ## Paso 3 · Lo demás, ya propuesto (una ronda)
 Con la lista validada, propón todo junto para que solo corrija (con tu herramienta de preguntas si la hay; si no,
 una lista numerada corta):
-1. **Quién eres:** rol y país (deducidos).
+1. **Quién eres:** «Te veo como **<rol>** en **<país>**. ¿Te cuadra?» (rol deducido de su firma de correo, sus
+   reuniones y sus documentos; dilo con gracia, como una ficha de personaje).
 2. **Tu edificio o edificios:** uno principal y, si su trabajo lo pide, uno o dos más (por ejemplo, alguien que
    cubre a otra persona unos meses). Si alguno tiene fecha de fin o de cambio, apúntala.
-3. **Equipos con los que trabajas más:** 2–5 edificios, según su calendario.
+3. **Equipos con los que trabajas más:** 2–5 edificios, según su calendario. «Por tus reuniones, tu día a día es
+   con… ¿te cuadra o falta alguno?»
 4. **Cada proyecto con su edificio y prioridad** (1–3): la prioridad sale de fechas próximas, reuniones y quién
    espera algo. Di el porqué en pocas palabras.
 5. **Dónde va su bandeja:** si ya tiene una lista de tareas (una hoja, Notion, To Do, una nota…), propón **dejarla
@@ -84,7 +95,7 @@ una lista numerada corta):
 
 ## Paso 4 · Montar la casa (solo con su «sí»)
 **Modo normal:** crea la estructura de `casa.md`:
-- `CLAUDE.md` con: nombre y rol, país, edificio(s) (con fecha si cambia), equipos, la lista de proyectos validada
+- `CLAUDE.md` con: nombre y rol, país, **idioma de su ciudad**, avatar, edificio(s) (con fecha si cambia), equipos, la lista de proyectos validada
   con su prioridad, dónde está la bandeja, y la línea: «Reglas: las de la plaza del plugin `ciudad` (no desmontar
   nada, borradores nunca envíos, nada sin fuente, qué sube a lo común y qué no)».
 - `proyectos/<proyecto>/estado.md` para cada activo (lo que sepas, con fuente; lo que no, vacío: **no inventes**).
@@ -96,9 +107,12 @@ una lista numerada corta):
   pendientes. Si ya tiene fichas de personas en otro sitio, no las copies: apunta dónde están.
 - `archivo/PARA-ARCHIVAR.md` con lo que la persona dijo que sobra. **No muevas nada.**
 - `diario/`.
+- **La casa visual** (los dos modos): copia `plantilla/casa.html` y `plantilla/img/` a `<su casa>/casa/` y
+  escribe `casa/datos.js` con el formato de `casa.md` (idioma, persona con avatar, proyectos con su tipo de casa
+  y color, tareas, agenda de hoy, compromisos, personas). Al terminar: `open "<su casa>/casa/casa.html"`.
 
-**Modo convivencia:** crea solo `ciudad.md` en la raíz, con:
-- Quién es, edificio(s) y equipos.
+**Modo convivencia:** crea solo `ciudad.md` en la raíz (y la carpeta `casa/`), con:
+- Quién es, idioma de su ciudad, avatar, edificio(s) y equipos.
 - La lista de proyectos validada: proyecto · su carpeta · edificio · estado · prioridad. Y la de «para archivar».
 - Tabla «tu carpeta → pieza de la ciudad» (CLAUDE.md, estados, bandeja, compromisos, diario, archivo, lo común).
 - **Dónde está cada pieza** cuando vive fuera (por ejemplo, «Bandeja: hoja X, pestaña Y», «Personas: carpeta Z»). Las demás skills de
@@ -115,7 +129,8 @@ instalan desde Cowork (Personalizar → Plugins) o con `/plugin` en la pestaña 
 Si su edificio tiene un hueco (sin plugin), anótalo en la bandeja como `idea · para el equipo`.
 
 ## Paso 5 · Primer parte y primera semana
-1. Lanza un parte corto como haría `/ciudad:parte` (hoy y mañana).
+1. Lanza un parte corto como haría `/ciudad:parte` (hoy y mañana) y abre su casa: que la vea montada, con su
+   avatar, su barrio y su buzón.
 2. Explica la primera semana en 4 líneas (en convivencia, con sus propias skills donde manden las suyas):
    - Cada mañana: `/ciudad:parte`.
    - Al salir de una reunión: `/ciudad:despues-reunion`.

@@ -13,6 +13,7 @@ La crea `/ciudad:mudanza`. Todo son archivos de texto (Markdown). Nada sale de t
 │   └── <proyecto>/
 │       └── estado.md  ← hecho · pendiente · siguiente paso · decisiones (máx. ~30 líneas)
 ├── diario/            ← un archivo por día con el parte y el cierre
+├── casa/              ← la casa visual: casa.html + img/ (de la plantilla) y datos.js (se rehace solo)
 └── archivo/           ← proyectos cerrados (se mueven aquí solo con tu «sí»)
 ```
 
@@ -58,6 +59,35 @@ Tipos: `tarea` · `idea` · `decisión` · `debo` · `me deben` · `pregunta`. A
 - <fecha> · <reunión> · <lo importante en una línea>
 ```
 Solo lo de trabajo. Nunca evaluaciones, salud, salarios ni lo que te contaron en privado.
+
+### casa/datos.js (la casa visual)
+La página `casa/casa.html` lee `datos.js`. **Los `.md` son la fuente de verdad**: `datos.js` se rehace entero a
+partir de ellos cada vez que una skill cambia algo (parte, apuntar, después de reunión, cierre). Nunca al revés.
+```
+window.CASA={
+ idioma:'es',                                  // ca, es, eu, it, en, pt, es-419…
+ actualizado:'18-dic 07:58',
+ persona:{nombre,rol,avatar:'avatar-3',edificios:[…],equipos:[…]},
+ parte:{tipo:'manana'|'cierre',fecha:'AAAA-MM-DD',hora:'07:58',puntos:[{t:'máx. 90 caracteres',p:'<id proyecto>'}]},  // máx. 6, lo más urgente arriba
+ calendarios:[{id,n,color}],
+ agenda:[{fecha:'AAAA-MM-DD',ini:'09:00',fin:'09:30',t:'título',cal:'<id calendario>'}],     // solo hoy
+ proyectos:[{id,n,casa:'casa-tienda',color:'#f08c00',estado:'activo'|'obras',sig:'siguiente paso'}],
+ tareas:[{id,p:'<id proyecto>',tipo:'decidir'|'hacer'|'ok'|'marcha'|'hecho',t:'verbo + qué',det,donde:'movil'|'ordenador'|'coche',
+          cabeza:'rapida'|'pensar',tiempo:'2 min'|'15 min'|'1 h+',fecha,quien,enlace:'https://…',donde_abrir:'Gmail'|'Doc'…,opciones:['…']}],
+ compromisos:{debo:[{que,quien,cuando}],meDeben:[{que,quien,cuando}]},
+ personas:[{n,idioma,temas:[…]}], diario:[{dia,resumen}], archivo:['…']
+};
+```
+- **Textos** en el idioma de su ciudad, cortos, en segunda persona y con verbo («Revisa…», «Decide…»).
+- **Tipos de tarea:** `decidir` (lleva `opciones` 1-2-3; si se puede reducir a elegir, déjala en móvil · 2 min),
+  `hacer`, `ok` (Claude ya lo tiene hecho; falta su visto bueno), `marcha` (en curso o esperando a otros),
+  `hecho` (últimos 3 días).
+- **Casas** (`plantilla/img/`): `casa-tienda` (producto, tienda, catálogo) · `casa-imprenta` (materiales,
+  producción) · `casa-ayuntamiento` (dirección, iniciativas transversales) · `casa-estudio` (diseño, ilustración,
+  marca) · `casa-escuela` (escuelas, formación, aula) · `casa-oficina` (por defecto) · `casa-taller` (tech,
+  herramientas) · `casa-almacen` (supply, logística) · `casa-laboratorio` (data, research) · `casa-obras` (planificado,
+  aún sin empezar).
+- **Colores:** uno por proyecto y siempre el mismo. El rojo se reserva para avisos.
 
 ### Nombres
 Carpetas sin espacios ni tildes, en minúsculas con guiones: `escuela-sant-jordi`, `campana-vuelta-al-cole`, `bloque-fracciones-9y`.

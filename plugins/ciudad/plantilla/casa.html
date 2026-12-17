@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi casa en la ciudad</title>
+<meta name="claude:search" content="Página de inicio de una persona en una ciudad de bloques: su avatar, el parte del día, la agenda de hoy, un barrio con una casa por proyecto y bolitas rojas de pendientes, y el buzón de tareas con pestañas y filtros por momento. Estilo de juego de bloques sobre fondo crema, con tarjetas de borde grueso y sombra dura.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6efe2,#17141f);--card:light-dark(#fffaf1,#221e2c);--ink:light-dark(#1d1a17,#f3ece0);--soft:light-dark(#6d655b,#b3a99b);
+--line:light-dark(#1d1a17,#f3ece0);--grass:light-dark(#9fd27a,#2f5a2a);--path:light-dark(#e9dcc2,#3a3346);
+--red:#e5402f;--yellow:light-dark(#ffd84a,#e0b92a);--blue:#2f7fd6;--green:#2f9e44;--now:light-dark(#fff1a8,#5a4d12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.1;margin:0}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.pc{background:var(--card);border:3px solid var(--line);border-radius:14px;box-shadow:4px 4px 0 var(--line)}
+.btn{font:600 15px Fredoka,sans-serif;background:var(--card);border:3px solid var(--line);border-radius:12px;box-shadow:3px 3px 0 var(--line);padding:8px 14px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+.btn.y{background:var(--yellow);color:#1d1a17}.btn.b{background:var(--blue);color:#fff}.btn.g{background:var(--green);color:#fff}.btn.q{color:var(--soft)}
+.wrap{max-width:1360px;margin:0 auto;padding:14px max(2.4vw,12px) 90px;display:grid;gap:16px}
+/* cabecera */
+.head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.head h1{font-size:clamp(24px,3vw,34px)}
+.head .up{margin-left:auto;font-size:14px;color:var(--soft)}
+/* franja del día */
+.day{display:grid;gap:14px;padding:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.day{grid-template-columns:110px minmax(0,1.6fr) minmax(0,1fr)}}
+.av{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.av img{width:96px;height:96px;object-fit:cover;border-radius:50%;border:3px solid var(--line);background:var(--bg)}
+.av b{font:600 16px Fredoka,sans-serif}.av span{font-size:13px;color:var(--soft)}
+.when{font-size:14px;color:var(--soft);margin-bottom:4px}.when.old{color:var(--red);font-weight:700}
+.parte ul{margin:0;padding-left:18px;display:grid;gap:3px}
+.parte li::marker{color:var(--red)}
+.parte small{color:var(--soft);font-weight:700}
+.ag{border-left:3px dashed var(--line);padding-left:14px}
+@media(max-width:899px){.ag{border-left:0;border-top:3px dashed var(--line);padding:12px 0 0}}
+.ev{display:grid;grid-template-columns:52px 12px minmax(0,1fr);gap:6px;align-items:center;padding:3px 6px;border-radius:8px}
+.ev b{font-variant-numeric:tabular-nums}
+.ev i{width:10px;height:10px;border-radius:50%;display:block}
+.ev.past{opacity:.4}.ev.now{background:var(--now);font-weight:800}
+.leg{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--soft);margin-top:6px}
+.leg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}
+/* cuerpo */
+.body{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1050px){.body{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}}
+/* barrio */
+.map{background:var(--grass);padding:12px;display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr));background-image:radial-gradient(circle at 20% 30%,rgba(255,255,255,.18) 0 6px,transparent 7px),radial-gradient(circle at 70% 80%,rgba(255,255,255,.14) 0 5px,transparent 6px);background-size:90px 90px}
+.house{position:relative;background:none;border:0;padding:0;cursor:pointer;display:grid;justify-items:center;align-content:center;gap:2px;font:inherit;color:inherit}
+.house .pic{position:relative;display:block;width:100%}
+.house img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;transition:transform .15s}
+.house:hover img{transform:translateY(-3px)}
+.house.sel img{outline:4px solid var(--yellow);outline-offset:-4px}
+.house.home{grid-column:2;grid-row:1/3}
+.sign{font:600 14px Fredoka,sans-serif;padding:3px 10px;border-radius:8px;border:2px solid var(--line);color:#fff;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-shadow:2px 2px 0 var(--line)}
+.badge{position:absolute;top:2px;right:2px;min-width:26px;height:26px;border-radius:13px;background:var(--red);color:#fff;font:600 14px/22px Fredoka,sans-serif;text-align:center;border:2px solid #fff;padding:0 6px}
+.house.obras img{filter:grayscale(.85);opacity:.8}
+.rooms{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+/* buzón */
+.inbox{padding:14px;display:grid;gap:10px}
+.inbox h2{font-size:24px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.chipf{font:600 14px Fredoka,sans-serif;padding:3px 10px;border-radius:8px;color:#fff;border:2px solid var(--line)}
+.tabs,.filt{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.tabs .btn,.filt .btn{flex:none;min-height:40px;padding:6px 12px}
+.tabs .btn[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.filt .btn[aria-pressed=true]{background:var(--yellow);color:#1d1a17}
+.help{font-size:14px;color:var(--soft)}
+.grp{display:flex;align-items:center;gap:8px;font:600 15px Fredoka,sans-serif;margin-top:6px}
+.grp i{width:14px;height:14px;border-radius:4px;border:2px solid var(--line)}
+.card{display:grid;gap:6px;padding:12px 14px 12px 24px;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 auto 0 0;width:11px;background:var(--c)}
+.card .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--soft)}
+.card h3{font:700 17px Nunito,sans-serif}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tags span{font-size:13px;font-weight:700;padding:1px 8px;border-radius:999px;border:2px solid var(--line);background:var(--bg)}
+.acts{display:flex;flex-wrap:wrap;gap:6px}
+.acts .btn{min-height:40px;padding:5px 11px;font-size:14px}
+.opts{margin:0;padding-left:20px}
+.empty{padding:18px;text-align:center;font-weight:700}
+.donecard{opacity:.55}
+/* proyecto */
+.proj{padding:12px 14px;display:grid;gap:6px;border-left-width:12px;border-left-color:var(--c)}
+.here{display:flex;gap:6px}.here input{flex:1;padding:8px 10px;border:3px solid var(--line);border-radius:12px;background:var(--bg);min-height:44px;font-size:16px}
+/* modal */
+dialog{border:3px solid var(--line);border-radius:16px;box-shadow:6px 6px 0 var(--line);background:var(--card);color:var(--ink);max-width:min(640px,94vw);width:100%;padding:18px}
+dialog::backdrop{background:rgba(20,16,10,.45)}
+dialog textarea{width:100%;min-height:110px;border:3px solid var(--line);border-radius:12px;padding:10px;background:var(--bg);font-size:16px}
+.mlist{display:grid;gap:8px;margin:10px 0}
+.mlist div{padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg)}
+.fab{position:fixed;right:16px;bottom:16px;z-index:5;background:var(--yellow);color:#1d1a17}
+.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;display:none;z-index:6;max-width:90vw}
+@media(prefers-reduced-motion:reduce){.house .pic{position:relative;display:block;width:100%}
+.house img{display:block;transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="head">
+    <h1 id="ttl">Mi ciudad</h1>
+    <span class="up" id="up"></span>
+  </header>
+
+  <section class="pc day" id="day">
+    <div class="av" id="av"></div>
+    <div class="parte"><div class="when" id="pwhen"></div><ul id="plist"></ul></div>
+    <div class="ag"><div class="when" id="awhen"></div><div id="alist"></div><div class="leg" id="aleg"></div></div>
+  </section>
+
+  <div class="body">
+    <section>
+      <div class="pc map" id="map"></div>
+      <div class="rooms" id="rooms"></div>
+    </section>
+    <section class="pc inbox" id="inbox">
+      <h2 id="ibh"></h2>
+      <div id="projhead"></div>
+      <div class="tabs" role="tablist" id="tabs"></div>
+      <div class="filt" id="filt"></div>
+      <p class="help" id="help"></p>
+      <div id="cards" style="display:grid;gap:10px"></div>
+    </section>
+  </div>
+</div>
+
+<button class="btn fab" id="fab" type="button"></button>
+<dialog id="dlg"><div id="dlgc"></div><p style="text-align:right;margin:12px 0 0"><button class="btn" id="dlgx" type="button"></button></p></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="datos.js"></script>
+<script>
+{
+const C=window.CASA||{};
+/* ===== textos por idioma ===== */
+const TX={
+es:{city:'La ciudad de',up:'Actualizado',parteM:'Parte de la mañana',parteN:'Cierre del día',old:'No está al día: es de',agenda:'Hoy',free:'Agenda libre ✓',calm:'Nada urgente ahora mismo ✓',inbox:'Buzón',all:'Todo el barrio',
+ tabs:{decidir:'Te toca decidir',hacer:'Te toca hacer',ok:'Solo falta tu OK',marcha:'En marcha',hecho:'Hecho (3 días)'},
+ helps:{decidir:'Elige una opción o habla con Claude. «Hecho» la cierra; «No hace falta» la descarta.',hacer:'Está preparado: ábrelo y hazlo. Si quieres que lo haga Claude, cópiale la tarea.',ok:'Claude ya lo tiene hecho: dale el OK o pídele cambios.',marcha:'Ya está en marcha: no tienes que hacer nada.',hecho:'Lo hecho estos 3 días, para que veas que avanza.'},
+ filters:{todo:'Todo',movil:'📱 Desde el móvil',rapido:'💻 Ordenador, rápido',pensar:'🧠 Para concentrarme',coche:'🚗 En el coche'},
+ tag:{movil:'📱 móvil',ordenador:'💻 ordenador',coche:'🚗 coche',pensar:'🧠 concentración',rapida:'⚡ rápida'},
+ open:'Abrir',talk:'Hablarlo con Claude',done:'Hecho',later:'Mañana',no:'No hace falta',empty:'Nada pendiente aquí ✓',
+ rooms:{favores:'🤝 Debo y me deben',personas:'👥 Mis personas',diario:'📔 Diario',trastero:'📦 Trastero'},
+ debo:'Debo',meDeben:'Me deben',since:'desde',to:'a',for:'para',lang:'idioma',next:'Siguiente paso',noteHere:'Apuntar aquí…',note:'Apuntar',close:'Cerrar',
+ fb:'💬 Feedback',fbT:'¿Qué no te encaja?',fbP:'Cuéntalo en una frase: qué estabas mirando y qué cambiarías.',fbGo:'Copiar y mandar',fbDone:'Copiado. Pégalo en Claude: hará una captura de lo que tienes delante y se lo manda a Júls.',
+ copied:'Copiado: pégalo en Claude.',local:'Hecho en esta pantalla. Claude lo pasará a tu buzón en el cierre.',home:'Mi casa',works:'En obras',youAre:'Estás en'},
+ca:{city:'La ciutat de',up:'Actualitzat',parteM:'Part del matí',parteN:'Tancament del dia',old:'No està al dia: és de',agenda:'Avui',free:'Agenda lliure ✓',calm:'Res urgent ara mateix ✓',inbox:'Bústia',all:'Tot el barri',
+ tabs:{decidir:'Cal que decideixis',hacer:'Et toca fer',ok:'Només cal el teu OK',marcha:'En marxa',hecho:'Fet (3 dies)'},
+ helps:{decidir:'Tria una opció o parla-ho amb Claude. «Fet» la tanca; «No cal» la descarta.',hacer:'Està preparat: obre-ho i fes-ho. Si vols que ho faci Claude, copia-li la tasca.',ok:'Claude ja ho té fet: dona-li l’OK o demana-li canvis.',marcha:'Ja està en marxa: no has de fer res.',hecho:'El que s’ha fet aquests 3 dies, perquè vegis que avança.'},
+ filters:{todo:'Tot',movil:'📱 Des del mòbil',rapido:'💻 Ordinador, ràpid',pensar:'🧠 Per concentrar-me',coche:'🚗 Al cotxe'},
+ tag:{movil:'📱 mòbil',ordenador:'💻 ordinador',coche:'🚗 cotxe',pensar:'🧠 concentració',rapida:'⚡ ràpida'},
+ open:'Obre',talk:'Parla-ho amb Claude',done:'Fet',later:'Demà',no:'No cal',empty:'Res pendent aquí ✓',
+ rooms:{favores:'🤝 Dec i em deuen',personas:'👥 Les meves persones',diario:'📔 Diari',trastero:'📦 Traster'},
+ debo:'Dec',meDeben:'Em deuen',since:'des del',to:'a',for:'per a',lang:'idioma',next:'Següent pas',noteHere:'Apunta aquí…',note:'Apunta',close:'Tanca',
+ fb:'💬 Feedback',fbT:'Què no t’encaixa?',fbP:'Explica-ho en una frase: què miraves i què canviaries.',fbGo:'Copia i envia',fbDone:'Copiat. Enganxa-ho a Claude: farà una captura del que tens davant i ho envia a la Júls.',
+ copied:'Copiat: enganxa-ho a Claude.',local:'Fet en aquesta pantalla. Claude ho passarà a la bústia al tancament.',home:'Casa meva',works:'En obres',youAre:'Ets a'},
+en:{city:'City of',up:'Updated',parteM:'Morning brief',parteN:'End of day',old:'Out of date: it is from',agenda:'Today',free:'Free day ✓',calm:'Nothing urgent right now ✓',inbox:'Inbox',all:'Whole neighbourhood',
+ tabs:{decidir:'You decide',hacer:'Your turn',ok:'Just your OK',marcha:'In progress',hecho:'Done (3 days)'},
+ helps:{decidir:'Pick an option or talk it through with Claude. “Done” closes it; “Not needed” drops it.',hacer:'It is ready: open it and do it. To have Claude do it, copy the task for Claude.',ok:'Claude has it ready: give your OK or ask for changes.',marcha:'Already moving: nothing for you to do.',hecho:'What got done in the last 3 days.'},
+ filters:{todo:'All',movil:'📱 On my phone',rapido:'💻 Laptop, quick',pensar:'🧠 Deep focus',coche:'🚗 In the car'},
+ tag:{movil:'📱 phone',ordenador:'💻 laptop',coche:'🚗 car',pensar:'🧠 focus',rapida:'⚡ quick'},
+ open:'Open',talk:'Talk it with Claude',done:'Done',later:'Tomorrow',no:'Not needed',empty:'Nothing pending here ✓',
+ rooms:{favores:'🤝 I owe / owed to me',personas:'👥 My people',diario:'📔 Diary',trastero:'📦 Storage'},
+ debo:'I owe',meDeben:'Owed to me',since:'since',to:'to',for:'by',lang:'language',next:'Next step',noteHere:'Note it here…',note:'Note',close:'Close',
+ fb:'💬 Feedback',fbT:'What does not fit?',fbP:'One sentence: what you were looking at and what you would change.',fbGo:'Copy and send',fbDone:'Copied. Paste it into Claude: it will screenshot what you see and send it to Júls.',
+ copied:'Copied: paste it into Claude.',local:'Done on this screen. Claude will move it in your inbox at the end of the day.',home:'My home',works:'Under construction',youAre:'You are in'},
+it:{city:'La città di',up:'Aggiornato',parteM:'Bollettino del mattino',parteN:'Chiusura del giorno',old:'Non è aggiornato: è del',agenda:'Oggi',free:'Agenda libera ✓',calm:'Niente di urgente ora ✓',inbox:'Cassetta',all:'Tutto il quartiere',
+ tabs:{decidir:'Devi decidere',hacer:'Tocca a te',ok:'Serve solo il tuo OK',marcha:'In corso',hecho:'Fatto (3 giorni)'},
+ helps:{decidir:'Scegli un’opzione o parlane con Claude.',hacer:'È pronto: aprilo e fallo.',ok:'Claude l’ha già preparato: dai l’OK o chiedi modifiche.',marcha:'È già in corso.',hecho:'Ciò che è stato fatto negli ultimi 3 giorni.'},
+ filters:{todo:'Tutto',movil:'📱 Dal telefono',rapido:'💻 Computer, veloce',pensar:'🧠 Concentrazione',coche:'🚗 In macchina'},
+ tag:{movil:'📱 telefono',ordenador:'💻 computer',coche:'🚗 macchina',pensar:'🧠 concentrazione',rapida:'⚡ veloce'},
+ open:'Apri',talk:'Parlane con Claude',done:'Fatto',later:'Domani',no:'Non serve',empty:'Niente in sospeso ✓',
+ rooms:{favores:'🤝 Devo e mi devono',personas:'👥 Le mie persone',diario:'📔 Diario',trastero:'📦 Ripostiglio'},
+ debo:'Devo',meDeben:'Mi devono',since:'dal',to:'a',for:'entro',lang:'lingua',next:'Prossimo passo',noteHere:'Annota qui…',note:'Annota',close:'Chiudi',
+ fb:'💬 Feedback',fbT:'Cosa non ti convince?',fbP:'Una frase: cosa stavi guardando e cosa cambieresti.',fbGo:'Copia e invia',fbDone:'Copiato. Incollalo in Claude: farà uno screenshot e lo invia a Júls.',
+ copied:'Copiato: incollalo in Claude.',local:'Fatto su questo schermo. Claude lo aggiornerà a fine giornata.',home:'Casa mia',works:'In costruzione',youAre:'Sei in'},
+pt:{city:'A cidade de',up:'Atualizado',parteM:'Resumo da manhã',parteN:'Fechamento do dia',old:'Desatualizado: é de',agenda:'Hoje',free:'Agenda livre ✓',calm:'Nada urgente agora ✓',inbox:'Caixa de entrada',all:'O bairro todo',
+ tabs:{decidir:'Você decide',hacer:'Sua vez',ok:'Só falta seu OK',marcha:'Em andamento',hecho:'Feito (3 dias)'},
+ helps:{decidir:'Escolha uma opção ou converse com o Claude.',hacer:'Está pronto: abra e faça.',ok:'O Claude já preparou: dê o OK ou peça mudanças.',marcha:'Já está em andamento.',hecho:'O que foi feito nos últimos 3 dias.'},
+ filters:{todo:'Tudo',movil:'📱 Pelo celular',rapido:'💻 Computador, rápido',pensar:'🧠 Para me concentrar',coche:'🚗 No carro'},
+ tag:{movil:'📱 celular',ordenador:'💻 computador',coche:'🚗 carro',pensar:'🧠 concentração',rapida:'⚡ rápida'},
+ open:'Abrir',talk:'Conversar com o Claude',done:'Feito',later:'Amanhã',no:'Não precisa',empty:'Nada pendente aqui ✓',
+ rooms:{favores:'🤝 Devo e me devem',personas:'👥 Minhas pessoas',diario:'📔 Diário',trastero:'📦 Depósito'},
+ debo:'Devo',meDeben:'Me devem',since:'desde',to:'para',for:'até',lang:'idioma',next:'Próximo passo',noteHere:'Anotar aqui…',note:'Anotar',close:'Fechar',
+ fb:'💬 Feedback',fbT:'O que não encaixa?',fbP:'Uma frase: o que você estava vendo e o que mudaria.',fbGo:'Copiar e enviar',fbDone:'Copiado. Cole no Claude: ele tira um print do que você vê e envia para a Júls.',
+ copied:'Copiado: cole no Claude.',local:'Feito nesta tela. O Claude atualiza sua caixa no fechamento.',home:'Minha casa',works:'Em obras',youAre:'Você está em'},
+eu:{city:'Hiria:',up:'Eguneratua',parteM:'Goizeko laburpena',parteN:'Eguneko itxiera',old:'Ez dago eguneratuta:',agenda:'Gaur',free:'Agenda librea ✓',calm:'Ezer ez da presazkoa orain ✓',inbox:'Postontzia',all:'Auzo osoa',
+ tabs:{decidir:'Zuk erabaki',hacer:'Zure txanda',ok:'Zure OKa bakarrik',marcha:'Martxan',hecho:'Eginda (3 egun)'},
+ helps:{decidir:'Aukeratu bat edo hitz egin Claude-rekin.',hacer:'Prest dago: ireki eta egin.',ok:'Claude-k prestatuta du: eman OKa edo eskatu aldaketak.',marcha:'Martxan dago jada.',hecho:'Azken 3 egunetan egindakoa.'},
+ filters:{todo:'Dena',movil:'📱 Mugikorretik',rapido:'💻 Ordenagailua, azkar',pensar:'🧠 Kontzentratzeko',coche:'🚗 Autoan'},
+ tag:{movil:'📱 mugikorra',ordenador:'💻 ordenagailua',coche:'🚗 autoa',pensar:'🧠 kontzentrazioa',rapida:'⚡ azkarra'},
+ open:'Ireki',talk:'Hitz egin Claude-rekin',done:'Eginda',later:'Bihar',no:'Ez da behar',empty:'Ezer ez dago hemen ✓',
+ rooms:{favores:'🤝 Zor dudana / zor didatena',personas:'👥 Nire jendea',diario:'📔 Egunerokoa',trastero:'📦 Trastelekua'},
+ debo:'Zor dut',meDeben:'Zor didate',since:'noiztik:',to:'nori:',for:'noiz:',lang:'hizkuntza',next:'Hurrengo urratsa',noteHere:'Idatzi hemen…',note:'Idatzi',close:'Itxi',
+ fb:'💬 Iritzia',fbT:'Zer ez zaizu egokitzen?',fbP:'Esaldi batean: zer ari zinen begiratzen eta zer aldatuko zenukeen.',fbGo:'Kopiatu eta bidali',fbDone:'Kopiatuta. Itsatsi Claude-n: pantaila-argazkia aterako du eta Júls-i bidaliko dio.',
+ copied:'Kopiatuta: itsatsi Claude-n.',local:'Pantaila honetan eginda. Claude-k itxieran eguneratuko du.',home:'Nire etxea',works:'Obretan',youAre:'Hemen zaude:'}
+};
+const L=TX[(C.idioma||'es').slice(0,2)]||TX.es;
+/* ===== utilidades ===== */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const now=new Date(),today=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`,hm=`${pad(now.getHours())}:${pad(now.getMinutes())}`;
+const P=C.proyectos||[],T=C.tareas||[];
+const proj=id=>P.find(p=>p.id===id)||{n:id||'—',color:'#9a948a'};
+const store=(()=>{try{return JSON.parse(localStorage.getItem('ciudad-local')||'{}')}catch(e){return {}}})();
+const save=()=>{try{localStorage.setItem('ciudad-local',JSON.stringify(store))}catch(e){}};
+const stateOf=t=>store[t.id]||t.tipo;
+const waits=t=>['decidir','hacer','ok'].includes(stateOf(t));
+const toast=m=>{const e=$('toast');e.textContent=m;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3500)};
+const copy=async(txt,msg)=>{try{await navigator.clipboard.writeText(txt);toast(msg||L.copied)}catch(e){toast(txt)}};
+let sel=null,tab='decidir',flt='todo';
+/* ===== cabecera y franja del día ===== */
+const per=C.persona||{};
+document.documentElement.lang=(C.idioma||'es').slice(0,2);
+$('ttl').textContent=`${L.city} ${per.nombre||''}`;document.title=$('ttl').textContent;
+$('up').textContent=C.actualizado?`${L.up} ${C.actualizado}`:'';
+$('av').innerHTML=`<img src="img/${esc(per.avatar||'avatar-1')}.jpg" alt=""><b>${esc(per.nombre||'')}</b><span>${esc(per.rol||'')}</span>`;
+const pt=C.parte||{};
+$('pwhen').textContent=`${pt.tipo==='cierre'?L.parteN:L.parteM}${pt.hora?' · '+pt.hora:''}`;
+if(pt.fecha&&pt.fecha<today){$('pwhen').textContent=`${L.old} ${pt.fecha}`;$('pwhen').classList.add('old')}
+const pts=(pt.puntos||[]).slice(0,6);
+$('plist').innerHTML=pts.length?pts.map(x=>`<li>${esc(x.t)}${x.p?` <small>(${esc(proj(x.p).n)})</small>`:''}</li>`).join(''):`<li style="list-style:none;margin-left:-18px">${L.calm}</li>`;
+const cals=C.calendarios||[],calc=id=>(cals.find(c=>c.id===id)||{color:'#9a948a'}).color;
+const ag=(C.agenda||[]).filter(e=>!e.fecha||e.fecha===today||pt.fecha!==today);
+$('awhen').textContent=`${L.agenda}${pt.fecha&&pt.fecha!==today?' ('+pt.fecha+')':''}`;
+$('alist').innerHTML=ag.length?ag.map(e=>{const cls=pt.fecha===today||!pt.fecha?(e.fin&&e.fin<=hm?'past':(e.ini<=hm&&(!e.fin||e.fin>hm)?'now':'')):'';return `<div class="ev ${cls}"><b>${esc(e.ini)}</b><i style="background:${esc(calc(e.cal))}"></i><span>${esc(e.t)}</span></div>`}).join(''):`<div>${L.free}</div>`;
+$('aleg').innerHTML=cals.map(c=>`<span><i style="background:${esc(c.color)}"></i>${esc(c.n)}</span>`).join('');
+/* ===== barrio ===== */
+const count=id=>T.filter(t=>waits(t)&&(!id||t.p===id)).length;
+const drawMap=()=>{
+ const homeN=count(null);
+ const tiles=[`<button class="house home${sel===null?' sel':''}" data-p="" type="button"><span class="pic"><img src="img/casa-home.jpg" alt="">${homeN?`<span class="badge">${homeN}</span>`:''}</span><span class="sign" style="background:#1d1a17">${L.home}</span></button>`]
+  .concat(P.map(p=>{const n=count(p.id);return `<button class="house${p.estado==='obras'?' obras':''}${sel===p.id?' sel':''}" data-p="${esc(p.id)}" type="button"><span class="pic"><img src="img/${esc(p.estado==='obras'?'casa-obras':(p.casa||'casa-oficina'))}.jpg" alt="">${n?`<span class="badge">${n}</span>`:''}</span><span class="sign" style="background:${esc(p.color)}">${esc(p.n)}</span></button>`}));
+ $('map').innerHTML=tiles.join('');
+};
+$('map').addEventListener('click',e=>{const b=e.target.closest('.house');if(!b)return;sel=b.dataset.p||null;drawMap();drawInbox();if(innerWidth<1050)$('inbox').scrollIntoView({behavior:'smooth'})});
+$('rooms').innerHTML=Object.entries(L.rooms).map(([k,v])=>`<button class="btn" data-r="${k}" type="button">${v}</button>`).join('');
+/* ===== buzón ===== */
+const TABS=['decidir','hacer','ok','marcha','hecho'];
+const fit=t=>flt==='todo'||(flt==='movil'&&t.donde==='movil')||(flt==='rapido'&&t.donde==='ordenador'&&t.cabeza!=='pensar')||(flt==='pensar'&&t.cabeza==='pensar')||(flt==='coche'&&t.donde==='coche');
+const mins=t=>({'2 min':2,'15 min':15,'1 h+':60})[t.tiempo]||30;
+const tags=t=>`<div class="tags">${t.donde?`<span>${L.tag[t.donde]||esc(t.donde)}</span>`:''}${t.tiempo?`<span>⏱ ${esc(t.tiempo)}</span>`:''}${t.cabeza==='pensar'?`<span>${L.tag.pensar}</span>`:''}</div>`;
+const acts=t=>{const s=stateOf(t),a=[];
+ if(t.enlace&&/^https:\/\//.test(t.enlace))a.push(`<a class="btn" href="${esc(t.enlace)}" target="_blank" rel="noopener">↗ ${esc(t.donde_abrir||L.open)}</a>`);
+ if(s!=='hecho'){a.push(`<button class="btn y" data-a="talk" data-id="${esc(t.id)}" type="button">💬 ${L.talk}</button>`);
+  if(s!=='marcha')a.push(`<button class="btn g" data-a="hecho" data-id="${esc(t.id)}" type="button">✓ ${L.done}</button>`,`<button class="btn" data-a="later" data-id="${esc(t.id)}" type="button">${L.later}</button>`,`<button class="btn q" data-a="no" data-id="${esc(t.id)}" type="button">${L.no}</button>`)}
+ return `<div class="acts">${a.join('')}</div>`};
+const card=t=>{const p=proj(t.p);return `<article class="pc card${stateOf(t)==='hecho'?' donecard':''}" style="--c:${esc(p.color)}"><div class="top"><span class="chipf" style="background:${esc(p.color)}">${esc(p.n)}</span>${t.fecha?`<span>${esc(t.fecha)}</span>`:''}${t.quien?`<span>· ${esc(t.quien)}</span>`:''}</div><h3>${esc(t.t)}</h3>${tags(t)}${t.det?`<div>${esc(t.det)}</div>`:''}${(t.opciones||[]).length?`<ol class="opts">${t.opciones.map(o=>`<li>${esc(o)}</li>`).join('')}</ol>`:''}${acts(t)}</article>`};
+const drawInbox=()=>{
+ const sp=sel?proj(sel):null;
+ $('ibh').innerHTML=`📬 ${L.inbox} ${sp?`<span class="chipf" style="background:${esc(sp.color)}">${esc(sp.n)}</span>`:`<span class="help">· ${L.all}</span>`}`;
+ $('projhead').innerHTML=sp?`<div class="pc proj" style="--c:${esc(sp.color)}"><b>${L.next}</b><span>${esc(sp.sig||'—')}</span><div class="here"><input id="aq" placeholder="${L.noteHere}" aria-label="${L.noteHere}"><button class="btn b" id="aqb" type="button">${L.note}</button></div></div>`:'';
+ if(sp)$('aqb').onclick=()=>{const v=$('aq').value.trim();if(v){copy(`/ciudad:apuntar [${sp.n}] ${v}`);$('aq').value=''}};
+ const inScope=T.filter(t=>!sel||t.p===sel);
+ $('tabs').innerHTML=TABS.map(k=>{const n=inScope.filter(t=>stateOf(t)===k).length;return `<button class="btn" role="tab" aria-selected="${k===tab}" data-t="${k}" type="button">${L.tabs[k]}${n?` · ${n}`:''}</button>`}).join('');
+ const fl=Object.keys(L.filters);const cur=flt;
+ $('filt').innerHTML=fl.map(k=>{flt=k;const n=inScope.filter(t=>waits(t)&&fit(t)).length;return `<button class="btn" aria-pressed="${k===cur}" data-f="${k}" type="button">${L.filters[k]}${n?` · ${n}`:''}</button>`}).join('');flt=cur;
+ $('help').textContent=L.helps[tab];
+ let list=inScope.filter(t=>stateOf(t)===tab&&fit(t));
+ if(flt!=='todo')list.sort((a,b)=>mins(a)-mins(b));
+ const groups=[...new Set(list.map(t=>t.p))];
+ $('cards').innerHTML=list.length?groups.map(g=>{const p=proj(g);return (sel?'':`<div class="grp"><i style="background:${esc(p.color)}"></i>${esc(p.n)}</div>`)+list.filter(t=>t.p===g).map(card).join('')}).join(''):`<div class="empty">${L.empty}</div>`;
+};
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){tab=b.dataset.t;drawInbox()}});
+$('filt').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){flt=b.dataset.f;drawInbox()}});
+$('cards').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const t=T.find(x=>x.id===b.dataset.id);if(!t)return;
+ if(b.dataset.a==='talk'){copy(`Sobre la tarea «${t.t}» (${proj(t.p).n}): `);return}
+ store[t.id]=({hecho:'hecho',no:'descartada',later:'manana'})[b.dataset.a];
+ save();toast(L.local);drawMap();drawInbox()});
+/* ===== habitaciones ===== */
+const dlg=$('dlg');$('dlgx').textContent=L.close;$('dlgx').onclick=()=>dlg.close();
+const ROOM={
+ favores:()=>`<h2>${L.rooms.favores}</h2><h3 style="margin-top:12px">${L.debo}</h3><div class="mlist">${(C.compromisos?.debo||[]).map(c=>`<div><b>${esc(c.que)}</b> · ${L.to} ${esc(c.quien)} · ${L.for} ${esc(c.cuando)}</div>`).join('')||`<div>${L.empty}</div>`}</div><h3>${L.meDeben}</h3><div class="mlist">${(C.compromisos?.meDeben||[]).map(c=>`<div><b>${esc(c.que)}</b> · ${esc(c.quien)} · ${L.since} ${esc(c.cuando)}</div>`).join('')||`<div>${L.empty}</div>`}</div>`,
+ personas:()=>`<h2>${L.rooms.personas}</h2><div class="mlist">${(C.personas||[]).map(x=>`<div><b>${esc(x.n)}</b> · ${L.lang}: ${esc(x.idioma)}<br>${(x.temas||[]).map(esc).join(' · ')}</div>`).join('')||`<div>${L.empty}</div>`}</div>`,
+ diario:()=>`<h2>${L.rooms.diario}</h2><div class="mlist">${(C.diario||[]).map(d=>`<div><b>${esc(d.dia)}</b><br>${esc(d.resumen)}</div>`).join('')||`<div>${L.empty}</div>`}</div>`,
+ trastero:()=>`<h2>${L.rooms.trastero}</h2><div class="mlist">${(C.archivo||[]).map(a=>`<div>${esc(a)}</div>`).join('')||`<div>${L.empty}</div>`}</div>`
+};
+$('rooms').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;$('dlgc').innerHTML=ROOM[b.dataset.r]();dlg.showModal()});
+/* ===== feedback ===== */
+$('fab').textContent=L.fb;
+$('fab').onclick=()=>{$('dlgc').innerHTML=`<h2>${L.fbT}</h2><p>${L.fbP}</p><textarea id="fbt"></textarea><p><button class="btn y" id="fbgo" type="button">${L.fbGo}</button></p>`;dlg.showModal();$('fbt').focus();
+ $('fbgo').onclick=()=>{const v=$('fbt').value.trim();if(!v)return;const where=sel?proj(sel).n:L.home;copy(`/ciudad:feedback [${L.youAre}: ${where} · ${L.tabs[tab]}] ${v}`,L.fbDone);dlg.close()}};
+/* ===== arranque ===== */
+const firstTab=TABS.find(k=>T.some(t=>stateOf(t)===k))||'decidir';tab=firstTab;
+if(matchMedia('(max-width:700px)').matches)flt='movil';
+drawMap();drawInbox();
+}
+</script>
+</body>
+</html>
