@@ -70,8 +70,11 @@ window.CASA={
  idioma:'es',                       // ca · es · eu · it · en · pt · es-419 (textos de la página en ese idioma)
  actualizado:'2026-12-18T07:58',    // AAAA-MM-DDTHH:MM, hora local. Arriba sale «Actualizado 7:58»,
                                     // o «Actualizado 17/12 23:45» en rojo si no es de hoy
+ modo:'piloto',                     // solo en casas montadas a mano (sin plugin): arriba «Montada el 18/12» sin rojo
+                                    // y la agenda vacía dice que llegará con el primer parte. El parte lo QUITA.
  persona:{nombre:'Nombre Apellido', rol:'Customer Success Manager', avatar:'avatar-3',   // o avatar-<id> si tiene uno propio
-          edificios:['cs'], equipos:['producto','learning']},                            // ids de plaza/ciudad.md
+          edificios:['cs'], equipos:['producto','learning'],                             // ids de plaza/ciudad.md
+          vista:'isla'},                                     // 'isla' (por defecto) o 'sobria' (sin mapa); el botón de arriba la cambia
  parte:{fecha:'AAAA-MM-DD', puntos:[                 // «Lo importante»: máx. 5, lo más urgente arriba, ≤ 90 caracteres
    {ic:'🫵', t:'Antes de las 12: manda el plan de formación', id:'t1'},   // 🫵 = te toca a ti · ⏳ = esperas a otro
    {ic:'⏳', t:'Learning te debe el material desde hace 4 días', id:'t5'}]},

@@ -27,5 +27,8 @@ Si una fuente no está conectada, sigue sin ella y dilo en una línea al final.
 
 Guarda el parte en `diario/AAAA-MM-DD.md` (sección «Parte»). Después **rehaz `casa/datos.js`** (formato en
 `casa.md`) con el parte, la agenda de hoy y las tareas de la bandeja, y actualiza su página en Claude como dice «La página de la casa en Claude» en `casa.md`.
+Si `datos.js` llevaba `modo:'piloto'` (casa montada a mano por Júls), quítalo. Si su página era la del piloto (de
+Júls, compartida con ella o él), crea la suya como dice `casa.md`, dile en una línea que desde hoy la buena es esa
+y que se lo diga a Júls con `/ciudad:feedback` para que retire la del piloto.
 Termina con el enlace a la página (o, si no tiene, `open "<su casa>/casa/casa.html"`). Todo en el idioma de su ciudad (`idioma` en `CLAUDE.md` o `ciudad.md`). Si la persona dice que va en coche o lo pide en audio,
 escríbelo para ser escuchado: frases cortas, sin tablas ni símbolos.
