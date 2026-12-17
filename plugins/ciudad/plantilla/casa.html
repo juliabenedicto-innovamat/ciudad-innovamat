@@ -85,13 +85,28 @@ button,input,textarea{font:inherit;color:inherit}
 .donecard{opacity:.55}
 /* proyecto */
 .proj{padding:12px 14px;display:grid;gap:6px;border-left-width:12px;border-left-color:var(--c)}
-.here{display:flex;gap:6px}.here input{flex:1;padding:8px 10px;border:3px solid var(--line);border-radius:12px;background:var(--bg);min-height:44px;font-size:16px}
+.here{display:flex;gap:6px;margin-top:4px}.here input{flex:1;padding:8px 10px;border:3px solid var(--line);border-radius:12px;background:var(--bg);min-height:44px;font-size:16px}
 /* modal */
 dialog{border:3px solid var(--line);border-radius:16px;box-shadow:6px 6px 0 var(--line);background:var(--card);color:var(--ink);max-width:min(640px,94vw);width:100%;padding:18px}
 dialog::backdrop{background:rgba(20,16,10,.45)}
 dialog textarea{width:100%;min-height:110px;border:3px solid var(--line);border-radius:12px;padding:10px;background:var(--bg);font-size:16px}
 .mlist{display:grid;gap:8px;margin:10px 0}
 .mlist div{padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg)}
+.owe{margin-top:10px;padding-top:8px;border-top:3px dashed var(--line)}
+.owe h3{font-size:16px;margin-bottom:4px}
+.ol{display:grid;gap:4px}
+.ol div{display:flex;gap:8px;align-items:baseline}.ol div>span:last-child{flex:1}
+.ic{font-size:18px;line-height:1}
+.late{color:var(--red);font-weight:800;font-size:13px}
+.pchip{font:600 13px Fredoka,sans-serif;padding:1px 8px;border-radius:999px;border:2px solid var(--line);background:var(--bg);cursor:pointer;margin-left:6px}
+.per{display:grid;gap:6px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg)}
+.per .nm{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.per .nm b{font:600 17px Fredoka,sans-serif}
+.per .nm small{color:var(--soft)}
+.cx{display:flex;gap:6px;margin-left:auto}
+.cx a{width:40px;height:40px;display:grid;place-items:center;border:2px solid var(--line);border-radius:10px;background:var(--card);text-decoration:none;font-size:19px;box-shadow:2px 2px 0 var(--line)}
+.cx a.pref{background:var(--yellow)}
+.lbl{font:600 14px Fredoka,sans-serif;color:var(--soft)}
 .fab{position:fixed;right:16px;bottom:16px;z-index:5;background:var(--yellow);color:#1d1a17}
 .toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;display:none;z-index:6;max-width:90vw}
 @media(prefers-reduced-motion:reduce){.house .pic{position:relative;display:block;width:100%}
@@ -107,7 +122,7 @@ dialog textarea{width:100%;min-height:110px;border:3px solid var(--line);border-
 
   <section class="pc day" id="day">
     <div class="av" id="av"></div>
-    <div class="parte"><div class="when" id="pwhen"></div><ul id="plist"></ul></div>
+    <div class="parte"><div class="when" id="pwhen"></div><ul id="plist"></ul><div class="owe" id="owe"></div></div>
     <div class="ag"><div class="when" id="awhen"></div><div id="alist"></div><div class="leg" id="aleg"></div></div>
   </section>
 
@@ -198,7 +213,41 @@ eu:{city:'Hiria:',up:'Eguneratua',parteM:'Goizeko laburpena',parteN:'Eguneko itx
  fb:'💬 Iritzia',fbT:'Zer ez zaizu egokitzen?',fbP:'Esaldi batean: zer ari zinen begiratzen eta zer aldatuko zenukeen.',fbGo:'Kopiatu eta bidali',fbDone:'Kopiatuta. Itsatsi Claude-n: pantaila-argazkia aterako du eta Júls-i bidaliko dio.',
  copied:'Kopiatuta: itsatsi Claude-n.',local:'Pantaila honetan eginda. Claude-k itxieran eguneratuko du.',home:'Nire etxea',works:'Obretan',youAre:'Hemen zaude:'}
 };
-const L=TX[(C.idioma||'es').slice(0,2)]||TX.es;
+const EX={
+es:{oweT:'🤝 Debo y me deben, hoy',oweNone:'Hoy no das ni esperas nada ✓',you:'Debes a',them:'Te debe',late:'atrasado desde',prep:'📝 Preparar reunión con Claude',
+ prepQ:n=>`Prepárame la reunión con ${n}: lee su ficha y dime en 5 líneas qué temas tenemos abiertos, qué le debo y qué me debe.`,
+ talkQ:(t,p)=>`Sobre la tarea «${t}» (proyecto ${p}): `,addT:'＋ Apuntar algo nuevo en',addP:'Una tarea o idea para este proyecto…',addQ:(p,v)=>`Apunta en mi ciudad, proyecto ${p}: ${v}`,
+ fbGo:'Abrir en Claude',fbHint:'Se abre Claude con tu texto. Si quieres, pega una captura y envíalo.',fbQ:(w,v)=>`Feedback para Júls sobre la ciudad de brains. Estaba en: ${w}. ${v}`,
+ slackT:'Escribirle por Slack',mailT:'Mandarle un correo',waT:'WhatsApp',telT:'Llamar',pref:'prefiere'},
+ca:{oweT:'🤝 Dec i em deuen, avui',oweNone:'Avui no has de donar ni esperar res ✓',you:'Deus a',them:'Et deu',late:'endarrerit des del',prep:'📝 Prepara la reunió amb Claude',
+ prepQ:n=>`Prepara'm la reunió amb ${n}: llegeix la seva fitxa i digues-me en 5 línies quins temes tenim oberts, què li dec i què em deu.`,
+ talkQ:(t,p)=>`Sobre la tasca «${t}» (projecte ${p}): `,addT:'＋ Apunta una cosa nova a',addP:'Una tasca o idea per a aquest projecte…',addQ:(p,v)=>`Apunta a la meva ciutat, projecte ${p}: ${v}`,
+ fbGo:'Obre a Claude',fbHint:'S’obre Claude amb el teu text. Si vols, enganxa-hi una captura i envia-ho.',fbQ:(w,v)=>`Feedback per a la Júls sobre la ciutat de brains. Era a: ${w}. ${v}`,
+ slackT:'Escriu-li per Slack',mailT:'Envia-li un correu',waT:'WhatsApp',telT:'Truca',pref:'prefereix'},
+en:{oweT:'🤝 Owed today',oweNone:'Nothing to give or chase today ✓',you:'You owe',them:'Owed by',late:'late since',prep:'📝 Prep the meeting with Claude',
+ prepQ:n=>`Prep my meeting with ${n}: read their file and give me, in 5 lines, our open topics, what I owe them and what they owe me.`,
+ talkQ:(t,p)=>`About the task “${t}” (project ${p}): `,addT:'＋ Add something new to',addP:'A task or idea for this project…',addQ:(p,v)=>`Note in my city, project ${p}: ${v}`,
+ fbGo:'Open in Claude',fbHint:'Claude opens with your text. Paste a screenshot if you like and send it.',fbQ:(w,v)=>`Feedback for Júls about the city of brains. I was in: ${w}. ${v}`,
+ slackT:'Slack them',mailT:'Email them',waT:'WhatsApp',telT:'Call',pref:'prefers'},
+it:{oweT:'🤝 Devo e mi devono, oggi',oweNone:'Oggi niente da dare né da aspettare ✓',you:'Devi a',them:'Ti deve',late:'in ritardo dal',prep:'📝 Prepara la riunione con Claude',
+ prepQ:n=>`Preparami la riunione con ${n}: leggi la sua scheda e dimmi in 5 righe i temi aperti, cosa le devo e cosa mi deve.`,
+ talkQ:(t,p)=>`Sul compito «${t}» (progetto ${p}): `,addT:'＋ Annota qualcosa di nuovo in',addP:'Un compito o un’idea per questo progetto…',addQ:(p,v)=>`Annota nella mia città, progetto ${p}: ${v}`,
+ fbGo:'Apri in Claude',fbHint:'Si apre Claude con il tuo testo. Se vuoi, incolla uno screenshot e invialo.',fbQ:(w,v)=>`Feedback per Júls sulla città dei brain. Ero in: ${w}. ${v}`,
+ slackT:'Scrivile su Slack',mailT:'Mandale una mail',waT:'WhatsApp',telT:'Chiama',pref:'preferisce'},
+pt:{oweT:'🤝 Devo e me devem, hoje',oweNone:'Hoje nada para entregar nem esperar ✓',you:'Você deve a',them:'Te deve',late:'atrasado desde',prep:'📝 Preparar a reunião com o Claude',
+ prepQ:n=>`Prepare minha reunião com ${n}: leia a ficha e me diga em 5 linhas os temas abertos, o que eu devo e o que me devem.`,
+ talkQ:(t,p)=>`Sobre a tarefa «${t}» (projeto ${p}): `,addT:'＋ Anotar algo novo em',addP:'Uma tarefa ou ideia para este projeto…',addQ:(p,v)=>`Anote na minha cidade, projeto ${p}: ${v}`,
+ fbGo:'Abrir no Claude',fbHint:'O Claude abre com seu texto. Se quiser, cole um print e envie.',fbQ:(w,v)=>`Feedback para a Júls sobre a cidade de brains. Eu estava em: ${w}. ${v}`,
+ slackT:'Mandar no Slack',mailT:'Mandar e-mail',waT:'WhatsApp',telT:'Ligar',pref:'prefere'},
+eu:{oweT:'🤝 Gaurko zorrak',oweNone:'Gaur ez duzu ezer eman edo itxaron behar ✓',you:'Zor diozu:',them:'Zor dizu:',late:'atzeratuta noiztik:',prep:'📝 Prestatu bilera Claude-rekin',
+ prepQ:n=>`Prestatu nire bilera ${n}-(r)ekin: irakurri bere fitxa eta esan 5 lerrotan gai irekiak, zer zor diodan eta zer zor didan.`,
+ talkQ:(t,p)=>`«${t}» atazari buruz (${p} proiektua): `,addT:'＋ Idatzi zerbait berria hemen:',addP:'Proiektu honetarako ataza edo ideia bat…',addQ:(p,v)=>`Idatzi nire hirian, ${p} proiektua: ${v}`,
+ fbGo:'Ireki Claude-n',fbHint:'Claude zure testuarekin irekiko da. Nahi baduzu, itsatsi pantaila-argazki bat eta bidali.',fbQ:(w,v)=>`Iritzia Júls-entzat brain hiriari buruz. Hemen nengoen: ${w}. ${v}`,
+ slackT:'Slack bidez idatzi',mailT:'Posta bidali',waT:'WhatsApp',telT:'Deitu',pref:'nahiago du'}
+};
+const LG=(C.idioma||'es').slice(0,2);
+const L=Object.assign({},TX[LG]||TX.es,EX[LG]||EX.es);
+delete L.rooms.favores;
 /* ===== utilidades ===== */
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -213,6 +262,18 @@ const waits=t=>['decidir','hacer','ok'].includes(stateOf(t));
 const toast=m=>{const e=$('toast');e.textContent=m;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3500)};
 const copy=async(txt,msg)=>{try{await navigator.clipboard.writeText(txt);toast(msg||L.copied)}catch(e){toast(txt)}};
 let sel=null,tab='decidir',flt='todo';
+const ask=q=>'https://claude.ai/new?q='+encodeURIComponent(q);
+const PE=C.personas||[];
+const contacts=x=>{const a=[];
+ if(x.slack&&/^U[A-Z0-9]+$/.test(x.slack))a.push(['slack',`https://${encodeURIComponent(C.slack||'app')}.slack.com/team/${x.slack}`,'💬',L.slackT]);
+ if(x.mail)a.push(['mail','mailto:'+encodeURIComponent(x.mail),'✉️',L.mailT]);
+ if(x.wa)a.push(['wa','https://wa.me/'+String(x.wa).replace(/\D/g,''),'🟢',L.waT]);
+ if(x.tel)a.push(['tel','tel:'+String(x.tel).replace(/[^\d+]/g,''),'📞',L.telT]);
+ return `<span class="cx">${a.map(([k,h,i,t])=>`<a href="${esc(h)}" target="_blank" rel="noopener" title="${esc(t)}${x.prefiere===k?' · '+L.pref:''}" aria-label="${esc(t)}" class="${x.prefiere===k?'pref':''}">${i}</a>`).join('')}</span>`};
+const late=f=>f&&f<today?` <span class="late">${L.late} ${esc(f.slice(8)+'/'+f.slice(5,7))}</span>`:'';
+const oweRows=(x,onlyDue)=>[...(x.debes||[]).map(c=>[c,'you']),...(x.teDebe||[]).map(c=>[c,'them'])].filter(([c])=>!onlyDue||!c.fecha||c.fecha<=today)
+ .map(([c,w])=>`<div><span class="ic" title="${w==='you'?L.you:L.them+' '+esc(x.n)}">${w==='you'?'🫵':'⏳'}</span><span><b>${w==='you'?L.you:L.them} ${esc(x.n.split(' ')[0])}:</b> ${esc(c.t)}${late(c.fecha)}</span></div>`);
+const perCard=x=>`<div class="per"><div class="nm"><b>${esc(x.n)}</b><small>${esc(x.rol||'')}</small>${contacts(x)}</div>${oweRows(x,false).length?`<div class="ol">${oweRows(x,false).join('')}</div>`:''}<a class="btn" href="${esc(ask(L.prepQ(x.n)+(x.ficha?` (${x.ficha})`:'')))}" target="_blank" rel="noopener">${L.prep}</a></div>`;
 /* ===== cabecera y franja del día ===== */
 const per=C.persona||{};
 document.documentElement.lang=(C.idioma||'es').slice(0,2);
@@ -224,10 +285,12 @@ $('pwhen').textContent=`${pt.tipo==='cierre'?L.parteN:L.parteM}${pt.hora?' · '+
 if(pt.fecha&&pt.fecha<today){$('pwhen').textContent=`${L.old} ${pt.fecha}`;$('pwhen').classList.add('old')}
 const pts=(pt.puntos||[]).slice(0,6);
 $('plist').innerHTML=pts.length?pts.map(x=>`<li>${esc(x.t)}${x.p?` <small>(${esc(proj(x.p).n)})</small>`:''}</li>`).join(''):`<li style="list-style:none;margin-left:-18px">${L.calm}</li>`;
+$('owe').innerHTML=`<h3>${L.oweT}</h3><div class="ol">${PE.flatMap(x=>oweRows(x,true)).join('')||`<div>${L.oweNone}</div>`}</div>`;
 const cals=C.calendarios||[],calc=id=>(cals.find(c=>c.id===id)||{color:'#9a948a'}).color;
 const ag=(C.agenda||[]).filter(e=>!e.fecha||e.fecha===today||pt.fecha!==today);
 $('awhen').textContent=`${L.agenda}${pt.fecha&&pt.fecha!==today?' ('+pt.fecha+')':''}`;
-$('alist').innerHTML=ag.length?ag.map(e=>{const cls=pt.fecha===today||!pt.fecha?(e.fin&&e.fin<=hm?'past':(e.ini<=hm&&(!e.fin||e.fin>hm)?'now':'')):'';return `<div class="ev ${cls}"><b>${esc(e.ini)}</b><i style="background:${esc(calc(e.cal))}"></i><span>${esc(e.t)}</span></div>`}).join(''):`<div>${L.free}</div>`;
+$('alist').innerHTML=ag.length?ag.map(e=>{const cls=pt.fecha===today||!pt.fecha?(e.fin&&e.fin<=hm?'past':(e.ini<=hm&&(!e.fin||e.fin>hm)?'now':'')):'';return `<div class="ev ${cls}"><b>${esc(e.ini)}</b><i style="background:${esc(calc(e.cal))}"></i><span>${esc(e.t)}${(e.personas||[]).map(id=>{const x=PE.find(y=>y.id===id);return x?`<button class="pchip" data-per="${esc(id)}" type="button">👤 ${esc(x.n.split(' ')[0])}</button>`:''}).join('')}</span></div>`}).join(''):`<div>${L.free}</div>`;
+$('alist').addEventListener('click',e=>{const b=e.target.closest('[data-per]');if(!b)return;const x=PE.find(y=>y.id===b.dataset.per);if(x){$('dlgc').innerHTML=perCard(x);dlg.showModal()}});
 $('aleg').innerHTML=cals.map(c=>`<span><i style="background:${esc(c.color)}"></i>${esc(c.n)}</span>`).join('');
 /* ===== barrio ===== */
 const count=id=>T.filter(t=>waits(t)&&(!id||t.p===id)).length;
@@ -237,7 +300,7 @@ const drawMap=()=>{
   .concat(P.map(p=>{const n=count(p.id);return `<button class="house${p.estado==='obras'?' obras':''}${sel===p.id?' sel':''}" data-p="${esc(p.id)}" type="button"><span class="pic"><img src="img/${esc(p.estado==='obras'?'casa-obras':(p.casa||'casa-oficina'))}.jpg" alt="">${n?`<span class="badge">${n}</span>`:''}</span><span class="sign" style="background:${esc(p.color)}">${esc(p.n)}</span></button>`}));
  $('map').innerHTML=tiles.join('');
 };
-$('map').addEventListener('click',e=>{const b=e.target.closest('.house');if(!b)return;sel=b.dataset.p||null;drawMap();drawInbox();if(innerWidth<1050)$('inbox').scrollIntoView({behavior:'smooth'})});
+$('map').addEventListener('click',e=>{const b=e.target.closest('.house');if(!b)return;sel=b.dataset.p||null;{const sc=T.filter(t=>!sel||t.p===sel);tab=TABS.find(k=>sc.some(t=>stateOf(t)===k&&waits(t)))||TABS.find(k=>sc.some(t=>stateOf(t)===k))||'decidir';flt='todo'}drawMap();drawInbox();if(innerWidth<1050)$('inbox').scrollIntoView({behavior:'smooth'})});
 $('rooms').innerHTML=Object.entries(L.rooms).map(([k,v])=>`<button class="btn" data-r="${k}" type="button">${v}</button>`).join('');
 /* ===== buzón ===== */
 const TABS=['decidir','hacer','ok','marcha','hecho'];
@@ -246,15 +309,15 @@ const mins=t=>({'2 min':2,'15 min':15,'1 h+':60})[t.tiempo]||30;
 const tags=t=>`<div class="tags">${t.donde?`<span>${L.tag[t.donde]||esc(t.donde)}</span>`:''}${t.tiempo?`<span>⏱ ${esc(t.tiempo)}</span>`:''}${t.cabeza==='pensar'?`<span>${L.tag.pensar}</span>`:''}</div>`;
 const acts=t=>{const s=stateOf(t),a=[];
  if(t.enlace&&/^https:\/\//.test(t.enlace))a.push(`<a class="btn" href="${esc(t.enlace)}" target="_blank" rel="noopener">↗ ${esc(t.donde_abrir||L.open)}</a>`);
- if(s!=='hecho'){a.push(`<button class="btn y" data-a="talk" data-id="${esc(t.id)}" type="button">💬 ${L.talk}</button>`);
+ if(s!=='hecho'){a.push(`<a class="btn y" href="${esc(ask(L.talkQ(t.t,proj(t.p).n)))}" target="_blank" rel="noopener">💬 ${L.talk}</a>`);
   if(s!=='marcha')a.push(`<button class="btn g" data-a="hecho" data-id="${esc(t.id)}" type="button">✓ ${L.done}</button>`,`<button class="btn" data-a="later" data-id="${esc(t.id)}" type="button">${L.later}</button>`,`<button class="btn q" data-a="no" data-id="${esc(t.id)}" type="button">${L.no}</button>`)}
  return `<div class="acts">${a.join('')}</div>`};
 const card=t=>{const p=proj(t.p);return `<article class="pc card${stateOf(t)==='hecho'?' donecard':''}" style="--c:${esc(p.color)}"><div class="top"><span class="chipf" style="background:${esc(p.color)}">${esc(p.n)}</span>${t.fecha?`<span>${esc(t.fecha)}</span>`:''}${t.quien?`<span>· ${esc(t.quien)}</span>`:''}</div><h3>${esc(t.t)}</h3>${tags(t)}${t.det?`<div>${esc(t.det)}</div>`:''}${(t.opciones||[]).length?`<ol class="opts">${t.opciones.map(o=>`<li>${esc(o)}</li>`).join('')}</ol>`:''}${acts(t)}</article>`};
 const drawInbox=()=>{
  const sp=sel?proj(sel):null;
  $('ibh').innerHTML=`📬 ${L.inbox} ${sp?`<span class="chipf" style="background:${esc(sp.color)}">${esc(sp.n)}</span>`:`<span class="help">· ${L.all}</span>`}`;
- $('projhead').innerHTML=sp?`<div class="pc proj" style="--c:${esc(sp.color)}"><b>${L.next}</b><span>${esc(sp.sig||'—')}</span><div class="here"><input id="aq" placeholder="${L.noteHere}" aria-label="${L.noteHere}"><button class="btn b" id="aqb" type="button">${L.note}</button></div></div>`:'';
- if(sp)$('aqb').onclick=()=>{const v=$('aq').value.trim();if(v){copy(`/ciudad:apuntar [${sp.n}] ${v}`);$('aq').value=''}};
+ $('projhead').innerHTML=sp?`<div class="pc proj" style="--c:${esc(sp.color)}"><span class="lbl">👉 ${L.next}</span><b>${esc(sp.sig||'—')}</b></div><div style="margin-top:10px"><span class="lbl">${L.addT} ${esc(sp.n)}</span><div class="here"><input id="aq" placeholder="${L.addP}" aria-label="${L.addP}"><a class="btn b" id="aqb" href="#" target="_blank" rel="noopener">${L.note}</a></div></div>`:'';
+ if(sp){const upd=()=>{const v=$('aq').value.trim();$('aqb').href=v?ask(L.addQ(sp.n,v)):'#'};$('aq').oninput=upd;$('aqb').onclick=e=>{if(!$('aq').value.trim()){e.preventDefault();$('aq').focus()}}}
  const inScope=T.filter(t=>!sel||t.p===sel);
  $('tabs').innerHTML=TABS.map(k=>{const n=inScope.filter(t=>stateOf(t)===k).length;return `<button class="btn" role="tab" aria-selected="${k===tab}" data-t="${k}" type="button">${L.tabs[k]}${n?` · ${n}`:''}</button>`}).join('');
  const fl=Object.keys(L.filters);const cur=flt;
@@ -268,22 +331,23 @@ const drawInbox=()=>{
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){tab=b.dataset.t;drawInbox()}});
 $('filt').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){flt=b.dataset.f;drawInbox()}});
 $('cards').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const t=T.find(x=>x.id===b.dataset.id);if(!t)return;
- if(b.dataset.a==='talk'){copy(`Sobre la tarea «${t.t}» (${proj(t.p).n}): `);return}
  store[t.id]=({hecho:'hecho',no:'descartada',later:'manana'})[b.dataset.a];
  save();toast(L.local);drawMap();drawInbox()});
 /* ===== habitaciones ===== */
 const dlg=$('dlg');$('dlgx').textContent=L.close;$('dlgx').onclick=()=>dlg.close();
 const ROOM={
- favores:()=>`<h2>${L.rooms.favores}</h2><h3 style="margin-top:12px">${L.debo}</h3><div class="mlist">${(C.compromisos?.debo||[]).map(c=>`<div><b>${esc(c.que)}</b> · ${L.to} ${esc(c.quien)} · ${L.for} ${esc(c.cuando)}</div>`).join('')||`<div>${L.empty}</div>`}</div><h3>${L.meDeben}</h3><div class="mlist">${(C.compromisos?.meDeben||[]).map(c=>`<div><b>${esc(c.que)}</b> · ${esc(c.quien)} · ${L.since} ${esc(c.cuando)}</div>`).join('')||`<div>${L.empty}</div>`}</div>`,
- personas:()=>`<h2>${L.rooms.personas}</h2><div class="mlist">${(C.personas||[]).map(x=>`<div><b>${esc(x.n)}</b> · ${L.lang}: ${esc(x.idioma)}<br>${(x.temas||[]).map(esc).join(' · ')}</div>`).join('')||`<div>${L.empty}</div>`}</div>`,
+/* favores: ahora va en la franja del día */ _f:()=>`<h2>${L.rooms.favores}</h2><h3 style="margin-top:12px">${L.debo}</h3><div class="mlist">${(C.compromisos?.debo||[]).map(c=>`<div><b>${esc(c.que)}</b> · ${L.to} ${esc(c.quien)} · ${L.for} ${esc(c.cuando)}</div>`).join('')||`<div>${L.empty}</div>`}</div><h3>${L.meDeben}</h3><div class="mlist">${(C.compromisos?.meDeben||[]).map(c=>`<div><b>${esc(c.que)}</b> · ${esc(c.quien)} · ${L.since} ${esc(c.cuando)}</div>`).join('')||`<div>${L.empty}</div>`}</div>`,
+ personas:()=>`<h2>${L.rooms.personas}</h2><div style="display:grid;gap:10px;margin-top:10px">${PE.map(perCard).join('')||`<div>${L.empty}</div>`}</div>`,
  diario:()=>`<h2>${L.rooms.diario}</h2><div class="mlist">${(C.diario||[]).map(d=>`<div><b>${esc(d.dia)}</b><br>${esc(d.resumen)}</div>`).join('')||`<div>${L.empty}</div>`}</div>`,
  trastero:()=>`<h2>${L.rooms.trastero}</h2><div class="mlist">${(C.archivo||[]).map(a=>`<div>${esc(a)}</div>`).join('')||`<div>${L.empty}</div>`}</div>`
 };
 $('rooms').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;$('dlgc').innerHTML=ROOM[b.dataset.r]();dlg.showModal()});
 /* ===== feedback ===== */
 $('fab').textContent=L.fb;
-$('fab').onclick=()=>{$('dlgc').innerHTML=`<h2>${L.fbT}</h2><p>${L.fbP}</p><textarea id="fbt"></textarea><p><button class="btn y" id="fbgo" type="button">${L.fbGo}</button></p>`;dlg.showModal();$('fbt').focus();
- $('fbgo').onclick=()=>{const v=$('fbt').value.trim();if(!v)return;const where=sel?proj(sel).n:L.home;copy(`/ciudad:feedback [${L.youAre}: ${where} · ${L.tabs[tab]}] ${v}`,L.fbDone);dlg.close()}};
+$('fab').onclick=()=>{$('dlgc').innerHTML=`<h2>${L.fbT}</h2><p>${L.fbP}</p><textarea id="fbt"></textarea><p class="help">${L.fbHint}</p><p><a class="btn y" id="fbgo" href="#" target="_blank" rel="noopener">${L.fbGo}</a></p>`;dlg.showModal();$('fbt').focus();
+ const where=(sel?proj(sel).n:L.home)+' · '+L.tabs[tab];
+ $('fbt').oninput=()=>{const v=$('fbt').value.trim();$('fbgo').href=v?ask(L.fbQ(where,v)):'#'};
+ $('fbgo').onclick=e=>{if(!$('fbt').value.trim()){e.preventDefault();$('fbt').focus()}else setTimeout(()=>dlg.close(),300)}};
 /* ===== arranque ===== */
 const firstTab=TABS.find(k=>T.some(t=>stateOf(t)===k))||'decidir';tab=firstTab;
 if(matchMedia('(max-width:700px)').matches)flt='movil';

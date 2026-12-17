@@ -74,8 +74,14 @@ window.CASA={
  proyectos:[{id,n,casa:'casa-tienda',color:'#f08c00',estado:'activo'|'obras',sig:'siguiente paso'}],
  tareas:[{id,p:'<id proyecto>',tipo:'decidir'|'hacer'|'ok'|'marcha'|'hecho',t:'verbo + qué',det,donde:'movil'|'ordenador'|'coche',
           cabeza:'rapida'|'pensar',tiempo:'2 min'|'15 min'|'1 h+',fecha,quien,enlace:'https://…',donde_abrir:'Gmail'|'Doc'…,opciones:['…']}],
- compromisos:{debo:[{que,quien,cuando}],meDeben:[{que,quien,cuando}]},
- personas:[{n,idioma,temas:[…]}], diario:[{dia,resumen}], archivo:['…']
+ slack:'<subdominio de Slack>',
+ personas:[{id:'<nombre-apellido>',n:'Nombre Apellido',rol,ficha:'personas/<id>.md',
+   prefiere:'slack'|'mail'|'wa'|'tel', slack:'U…', mail, wa:'+34…', tel,   // solo los que haya
+   debes:[{t,fecha:'AAAA-MM-DD'}], teDebe:[{t,fecha}]}],              // de compromisos.md
+ diario:[{dia,resumen}], archivo:['…']
+// En la agenda, una reunión con personas lleva personas:['<id>'] y la casa enseña el botón
+// para abrirle la ficha y «Preparar reunión con Claude». El idioma NO va en la casa: está en la ficha.
+// Arriba solo sale lo de debo/me deben con fecha de hoy o atrasado; el resto vive en las tarjetas.
 };
 ```
 - **Textos** en el idioma de su ciudad, cortos, en segunda persona y con verbo («Revisa…», «Decide…»).
