@@ -146,7 +146,14 @@ Si su edificio tiene un hueco (sin plugin), anótalo en la bandeja como `idea ·
    - Al salir de una reunión: `/ciudad:despues-reunion`.
    - Cuando se te ocurra algo: `/ciudad:apuntar <lo que sea>` (se clasifica solo).
    - Al acabar el día: `/ciudad:cierre`.
-3. Pide feedback: «Si algo no te encaja, ahora o cualquier día: `/ciudad:feedback`. Puedes contarlo hablando
+3. **Rondas solas** (ofrécelo, no lo impongas): «¿Quieres que tu casa se ponga al día sola cada hora? Lo que
+   elijas en la página (una opción, Hecho, Mañana) lo haré en la siguiente ronda.» Si dice que sí, prográmalo como
+   dice «Programar las rondas» en `/ciudad:ronda`.
+4. **WhatsApp** (si tiene móvil de empresa): «¿Usas WhatsApp de empresa con alguna de tus personas?» Si sí,
+   apunta su número en la ficha (`wa`) y en `datos.js`: en su casa saldrá el logo de WhatsApp y «Recuérdaselo» con
+   el mensaje ya escrito; lo envía ella o él. Los resúmenes por WhatsApp aún no: van por la página (y Slack o
+   correo si lo pide).
+5. Pide feedback: «Si algo no te encaja, ahora o cualquier día: `/ciudad:feedback`. Puedes contarlo hablando
    (dictado del Mac: pulsa dos veces Fn) y te hago una captura de la pantalla.»
 
 ## Lo que nunca haces en la mudanza

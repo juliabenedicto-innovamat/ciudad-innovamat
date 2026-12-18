@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="ciudad-version" content="0.5.1">
+<meta name="ciudad-version" content="0.6.0">
 <link rel="icon" href="data:,">
 <title>Mi casa en la ciudad</title>
 <meta name="claude:search" content="Página de inicio de una persona en una ciudad de bloques: lo importante de hoy enlazado a cada tarea, la agenda, un mapa de juego que se mueve y hace zoom con su casa, sus proyectos y los equipos con los que trabaja, y el buzón de tareas con pestañas y filtros.">
@@ -62,7 +62,7 @@ body.sobria .game{display:none}
 .body{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:1050px){.body{grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:start}}
 /* mapa de juego */
-.game{position:relative;height:min(62vh,560px);overflow:hidden;padding:0;background:var(--sea);touch-action:none;cursor:grab;
+.game{position:relative;height:min(62vh,560px);overflow:hidden;padding:0;background:#3cc4d8;touch-action:none;cursor:grab;
  background-image:radial-gradient(ellipse 30px 6px at 30% 40%,rgba(255,255,255,.35),transparent 70%),radial-gradient(ellipse 24px 5px at 75% 70%,rgba(255,255,255,.3),transparent 70%);background-size:160px 120px}
 @media(max-width:700px){.game{height:420px}}
 /* móvil: con el mapa «dormido», deslizar en vertical mueve la página; al tocarlo se despierta y se mueve en todas direcciones */
@@ -140,6 +140,9 @@ body.sobria .game{display:none}
 .cx{display:flex;gap:6px;margin-left:auto}
 .cx a{width:40px;height:40px;display:grid;place-items:center;border:2px solid var(--line);border-radius:10px;background:var(--card);text-decoration:none;font-size:19px;box-shadow:2px 2px 0 var(--line)}
 .cx a.pref{background:var(--yellow)}
+.chosen{margin-top:10px;padding:10px 12px;border:2px dashed var(--line);border-radius:12px;background:var(--bg)}.chosen small{color:var(--soft)}
+.lnk{background:none;border:0;padding:0 2px;color:var(--ink);text-decoration:underline;cursor:pointer;font:inherit;font-size:13px}
+.wrem{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:#128C7E;text-decoration:none;margin-left:4px;white-space:nowrap}.wrem svg{width:16px;height:16px}
 /* modal */
 dialog{border:3px solid var(--line);border-radius:16px;box-shadow:6px 6px 0 var(--line);background:var(--card);color:var(--ink);max-width:min(640px,94vw);width:100%;padding:18px}
 dialog::backdrop{background:rgba(20,16,10,.45)}
@@ -191,7 +194,7 @@ dialog textarea{width:100%;min-height:110px;border:3px solid var(--line);border-
 {
 const C=window.CASA||{};
 const TX={
-es:{city:'La ciudad de',up:'Actualizado',parteM:'Parte de la mañana',parteN:'Cierre del día',built:'Montada el',builtT:"Se pone al día con tu primer parte",noAg:"Tu agenda llegará con tu primer parte (/ciudad:parte)",old:'No está al día: es de',agenda:'Hoy',free:'Agenda libre ✓',calm:'Nada urgente ahora mismo ✓',inbox:'Buzón',all:'Todo el barrio',
+es:{city:'La ciudad de',up:'Actualizado',parteM:'Parte de la mañana',parteN:'Cierre del día',built:'Montada el',builtT:"Se pone al día con tu primer parte",noAg:"Tu agenda llegará con tu primer parte (/ciudad:parte)",chosen:"Elegiste",nextRound:"Claude lo hace en tu próxima ronda y la cierra.",change:"Cambiar",pickHelp:"Toca una opción: queda apuntada y Claude la hace en la próxima ronda. O háblalo con Claude abajo.",pickDone:o=>`Apuntado: «${o}». Claude lo hará en la próxima ronda.`,remind:"Recuérdaselo",waRemind:(n,t)=>`¡Hola ${n}! Te escribo por «${t}»: ¿cómo lo llevas? 🙏`,old:'No está al día: es de',agenda:'Hoy',free:'Agenda libre ✓',calm:'Nada urgente ahora mismo ✓',inbox:'Buzón',all:'Todo el barrio',
  tabs:{decidir:'Te toca decidir',hacer:'Te toca hacer',ok:'Solo falta tu OK',marcha:'En marcha',hecho:'Hecho (3 días)'},
  helps:{decidir:'Elige una opción o habla con Claude. «Hecho» la cierra; «No hace falta» la descarta.',hacer:'Está preparado: ábrelo y hazlo. Si quieres que lo haga Claude, cópiale la tarea.',ok:'Claude ya lo tiene hecho: dale el OK o pídele cambios.',marcha:'Ya está en marcha: no tienes que hacer nada.',hecho:'Lo hecho estos 3 días, para que veas que avanza.'},
  filters:{todo:'Todo',movil:'📱 Desde el móvil',rapido:'💻 Ordenador, rápido',pensar:'🧠 Para concentrarme',coche:'🚗 En el coche'},
@@ -201,7 +204,7 @@ es:{city:'La ciudad de',up:'Actualizado',parteM:'Parte de la mañana',parteN:'Ci
  debo:'Debo',meDeben:'Me deben',since:'desde',to:'a',for:'para',lang:'idioma',next:'Siguiente paso',noteHere:'Apuntar aquí…',note:'Apuntar',close:'Cerrar',
  fb:'💬 Feedback',fbT:'¿Qué no te encaja?',fbP:'Cuéntalo en una frase: qué estabas mirando y qué cambiarías.',fbGo:'Copiar y mandar',fbDone:'Copiado. Pégalo en Claude: hará una captura de lo que tienes delante y se lo manda a Júls.',
  copied:'Copiado: pégalo en Claude.',local:'Hecho en esta pantalla. Claude lo pasará a tu buzón en el cierre.',home:'Mi casa',works:'En obras',youAre:'Estás en'},
-ca:{city:'La ciutat de',up:'Actualitzat',parteM:'Part del matí',parteN:'Tancament del dia',built:'Muntada el',builtT:"Es posa al dia amb el teu primer part",noAg:"La teva agenda arribarà amb el teu primer part (/ciudad:parte)",old:'No està al dia: és de',agenda:'Avui',free:'Agenda lliure ✓',calm:'Res urgent ara mateix ✓',inbox:'Bústia',all:'Tot el barri',
+ca:{city:'La ciutat de',up:'Actualitzat',parteM:'Part del matí',parteN:'Tancament del dia',built:'Muntada el',builtT:"Es posa al dia amb el teu primer part",noAg:"La teva agenda arribarà amb el teu primer part (/ciudad:parte)",chosen:"Has triat",nextRound:"Claude ho fa a la propera ronda i la tanca.",change:"Canvia",pickHelp:"Toca una opció: queda apuntada i Claude la fa a la propera ronda. O parla-ho amb Claude a sota.",pickDone:o=>`Apuntat: «${o}». Claude ho farà a la propera ronda.`,remind:"Recorda-li",waRemind:(n,t)=>`Hola ${n}! T’escric per «${t}»: com ho portes? 🙏`,old:'No està al dia: és de',agenda:'Avui',free:'Agenda lliure ✓',calm:'Res urgent ara mateix ✓',inbox:'Bústia',all:'Tot el barri',
  tabs:{decidir:'Cal que decideixis',hacer:'Et toca fer',ok:'Només cal el teu OK',marcha:'En marxa',hecho:'Fet (3 dies)'},
  helps:{decidir:'Tria una opció o parla-ho amb Claude. «Fet» la tanca; «No cal» la descarta.',hacer:'Està preparat: obre-ho i fes-ho. Si vols que ho faci Claude, copia-li la tasca.',ok:'Claude ja ho té fet: dona-li l’OK o demana-li canvis.',marcha:'Ja està en marxa: no has de fer res.',hecho:'El que s’ha fet aquests 3 dies, perquè vegis que avança.'},
  filters:{todo:'Tot',movil:'📱 Des del mòbil',rapido:'💻 Ordinador, ràpid',pensar:'🧠 Per concentrar-me',coche:'🚗 Al cotxe'},
@@ -211,7 +214,7 @@ ca:{city:'La ciutat de',up:'Actualitzat',parteM:'Part del matí',parteN:'Tancame
  debo:'Dec',meDeben:'Em deuen',since:'des del',to:'a',for:'per a',lang:'idioma',next:'Següent pas',noteHere:'Apunta aquí…',note:'Apunta',close:'Tanca',
  fb:'💬 Feedback',fbT:'Què no t’encaixa?',fbP:'Explica-ho en una frase: què miraves i què canviaries.',fbGo:'Copia i envia',fbDone:'Copiat. Enganxa-ho a Claude: farà una captura del que tens davant i ho envia a la Júls.',
  copied:'Copiat: enganxa-ho a Claude.',local:'Fet en aquesta pantalla. Claude ho passarà a la bústia al tancament.',home:'Casa meva',works:'En obres',youAre:'Ets a'},
-en:{city:'City of',up:'Updated',parteM:'Morning brief',parteN:'End of day',built:'Set up on',builtT:"Updates with your first morning brief",noAg:"Your agenda arrives with your first brief (/ciudad:parte)",old:'Out of date: it is from',agenda:'Today',free:'Free day ✓',calm:'Nothing urgent right now ✓',inbox:'Inbox',all:'Whole neighbourhood',
+en:{city:'City of',up:'Updated',parteM:'Morning brief',parteN:'End of day',built:'Set up on',builtT:"Updates with your first morning brief",noAg:"Your agenda arrives with your first brief (/ciudad:parte)",chosen:"You chose",nextRound:"Claude does it in your next round and closes it.",change:"Change",pickHelp:"Tap an option: it is noted and Claude does it in the next round. Or talk it through with Claude below.",pickDone:o=>`Noted: “${o}”. Claude will do it in the next round.`,remind:"Remind",waRemind:(n,t)=>`Hi ${n}! Quick one about “${t}”: how is it going? 🙏`,old:'Out of date: it is from',agenda:'Today',free:'Free day ✓',calm:'Nothing urgent right now ✓',inbox:'Inbox',all:'Whole neighbourhood',
  tabs:{decidir:'You decide',hacer:'Your turn',ok:'Just your OK',marcha:'In progress',hecho:'Done (3 days)'},
  helps:{decidir:'Pick an option or talk it through with Claude. “Done” closes it; “Not needed” drops it.',hacer:'It is ready: open it and do it. To have Claude do it, copy the task for Claude.',ok:'Claude has it ready: give your OK or ask for changes.',marcha:'Already moving: nothing for you to do.',hecho:'What got done in the last 3 days.'},
  filters:{todo:'All',movil:'📱 On my phone',rapido:'💻 Laptop, quick',pensar:'🧠 Deep focus',coche:'🚗 In the car'},
@@ -221,7 +224,7 @@ en:{city:'City of',up:'Updated',parteM:'Morning brief',parteN:'End of day',built
  debo:'I owe',meDeben:'Owed to me',since:'since',to:'to',for:'by',lang:'language',next:'Next step',noteHere:'Note it here…',note:'Note',close:'Close',
  fb:'💬 Feedback',fbT:'What does not fit?',fbP:'One sentence: what you were looking at and what you would change.',fbGo:'Copy and send',fbDone:'Copied. Paste it into Claude: it will screenshot what you see and send it to Júls.',
  copied:'Copied: paste it into Claude.',local:'Done on this screen. Claude will move it in your inbox at the end of the day.',home:'My home',works:'Under construction',youAre:'You are in'},
-it:{city:'La città di',up:'Aggiornato',parteM:'Bollettino del mattino',parteN:'Chiusura del giorno',built:'Creata il',builtT:"Si aggiorna con il tuo primo bollettino",noAg:"L'agenda arriverà con il tuo primo bollettino (/ciudad:parte)",old:'Non è aggiornato: è del',agenda:'Oggi',free:'Agenda libera ✓',calm:'Niente di urgente ora ✓',inbox:'Cassetta',all:'Tutto il quartiere',
+it:{city:'La città di',up:'Aggiornato',parteM:'Bollettino del mattino',parteN:'Chiusura del giorno',built:'Creata il',builtT:"Si aggiorna con il tuo primo bollettino",noAg:"L'agenda arriverà con il tuo primo bollettino (/ciudad:parte)",chosen:"Hai scelto",nextRound:"Claude lo fa al prossimo giro e la chiude.",change:"Cambia",pickHelp:"Tocca un’opzione: resta annotata e Claude la fa al prossimo giro. Oppure parlane con Claude qui sotto.",pickDone:o=>`Annotato: «${o}». Claude lo farà al prossimo giro.`,remind:"Ricordaglielo",waRemind:(n,t)=>`Ciao ${n}! Ti scrivo per «${t}»: come va? 🙏`,old:'Non è aggiornato: è del',agenda:'Oggi',free:'Agenda libera ✓',calm:'Niente di urgente ora ✓',inbox:'Cassetta',all:'Tutto il quartiere',
  tabs:{decidir:'Devi decidere',hacer:'Tocca a te',ok:'Serve solo il tuo OK',marcha:'In corso',hecho:'Fatto (3 giorni)'},
  helps:{decidir:'Scegli un’opzione o parlane con Claude.',hacer:'È pronto: aprilo e fallo.',ok:'Claude l’ha già preparato: dai l’OK o chiedi modifiche.',marcha:'È già in corso.',hecho:'Ciò che è stato fatto negli ultimi 3 giorni.'},
  filters:{todo:'Tutto',movil:'📱 Dal telefono',rapido:'💻 Computer, veloce',pensar:'🧠 Concentrazione',coche:'🚗 In macchina'},
@@ -231,7 +234,7 @@ it:{city:'La città di',up:'Aggiornato',parteM:'Bollettino del mattino',parteN:'
  debo:'Devo',meDeben:'Mi devono',since:'dal',to:'a',for:'entro',lang:'lingua',next:'Prossimo passo',noteHere:'Annota qui…',note:'Annota',close:'Chiudi',
  fb:'💬 Feedback',fbT:'Cosa non ti convince?',fbP:'Una frase: cosa stavi guardando e cosa cambieresti.',fbGo:'Copia e invia',fbDone:'Copiato. Incollalo in Claude: farà uno screenshot e lo invia a Júls.',
  copied:'Copiato: incollalo in Claude.',local:'Fatto su questo schermo. Claude lo aggiornerà a fine giornata.',home:'Casa mia',works:'In costruzione',youAre:'Sei in'},
-pt:{city:'A cidade de',up:'Atualizado',parteM:'Resumo da manhã',parteN:'Fechamento do dia',built:'Montada em',builtT:"Atualiza-se com o teu primeiro resumo",noAg:"A tua agenda chega com o primeiro resumo (/ciudad:parte)",old:'Desatualizado: é de',agenda:'Hoje',free:'Agenda livre ✓',calm:'Nada urgente agora ✓',inbox:'Caixa de entrada',all:'O bairro todo',
+pt:{city:'A cidade de',up:'Atualizado',parteM:'Resumo da manhã',parteN:'Fechamento do dia',built:'Montada em',builtT:"Atualiza-se com o teu primeiro resumo",noAg:"A tua agenda chega com o primeiro resumo (/ciudad:parte)",chosen:"Escolheste",nextRound:"O Claude faz na próxima ronda e fecha.",change:"Mudar",pickHelp:"Toca numa opção: fica anotada e o Claude faz na próxima ronda. Ou fala com o Claude abaixo.",pickDone:o=>`Anotado: «${o}». O Claude fará na próxima ronda.`,remind:"Lembrar",waRemind:(n,t)=>`Olá ${n}! Escrevo por «${t}»: como vai? 🙏`,old:'Desatualizado: é de',agenda:'Hoje',free:'Agenda livre ✓',calm:'Nada urgente agora ✓',inbox:'Caixa de entrada',all:'O bairro todo',
  tabs:{decidir:'Você decide',hacer:'Sua vez',ok:'Só falta seu OK',marcha:'Em andamento',hecho:'Feito (3 dias)'},
  helps:{decidir:'Escolha uma opção ou converse com o Claude.',hacer:'Está pronto: abra e faça.',ok:'O Claude já preparou: dê o OK ou peça mudanças.',marcha:'Já está em andamento.',hecho:'O que foi feito nos últimos 3 dias.'},
  filters:{todo:'Tudo',movil:'📱 Pelo celular',rapido:'💻 Computador, rápido',pensar:'🧠 Para me concentrar',coche:'🚗 No carro'},
@@ -241,7 +244,7 @@ pt:{city:'A cidade de',up:'Atualizado',parteM:'Resumo da manhã',parteN:'Fechame
  debo:'Devo',meDeben:'Me devem',since:'desde',to:'para',for:'até',lang:'idioma',next:'Próximo passo',noteHere:'Anotar aqui…',note:'Anotar',close:'Fechar',
  fb:'💬 Feedback',fbT:'O que não encaixa?',fbP:'Uma frase: o que você estava vendo e o que mudaria.',fbGo:'Copiar e enviar',fbDone:'Copiado. Cole no Claude: ele tira um print do que você vê e envia para a Júls.',
  copied:'Copiado: cole no Claude.',local:'Feito nesta tela. O Claude atualiza sua caixa no fechamento.',home:'Minha casa',works:'Em obras',youAre:'Você está em'},
-eu:{city:'Hiria:',up:'Eguneratua',parteM:'Goizeko laburpena',parteN:'Eguneko itxiera',built:'Muntatua:',builtT:"Zure lehen laburpenarekin eguneratzen da",noAg:"Zure agenda lehen laburpenarekin iritsiko da (/ciudad:parte)",old:'Ez dago eguneratuta:',agenda:'Gaur',free:'Agenda librea ✓',calm:'Ezer ez da presazkoa orain ✓',inbox:'Postontzia',all:'Auzo osoa',
+eu:{city:'Hiria:',up:'Eguneratua',parteM:'Goizeko laburpena',parteN:'Eguneko itxiera',built:'Muntatua:',builtT:"Zure lehen laburpenarekin eguneratzen da",noAg:"Zure agenda lehen laburpenarekin iritsiko da (/ciudad:parte)",chosen:"Aukeratu duzu",nextRound:"Claudek hurrengo txandan egingo du eta itxi.",change:"Aldatu",pickHelp:"Ukitu aukera bat: apuntatuta geratzen da eta Claudek hurrengo txandan egingo du. Edo hitz egin Claudekin behean.",pickDone:o=>`Apuntatuta: «${o}». Claudek hurrengo txandan egingo du.`,remind:"Gogorarazi",waRemind:(n,t)=>`Kaixo ${n}! «${t}» dela eta idazten dizut: zer moduz? 🙏`,old:'Ez dago eguneratuta:',agenda:'Gaur',free:'Agenda librea ✓',calm:'Ezer ez da presazkoa orain ✓',inbox:'Postontzia',all:'Auzo osoa',
  tabs:{decidir:'Zuk erabaki',hacer:'Zure txanda',ok:'Zure OKa bakarrik',marcha:'Martxan',hecho:'Eginda (3 egun)'},
  helps:{decidir:'Aukeratu bat edo hitz egin Claude-rekin.',hacer:'Prest dago: ireki eta egin.',ok:'Claude-k prestatuta du: eman OKa edo eskatu aldaketak.',marcha:'Martxan dago jada.',hecho:'Azken 3 egunetan egindakoa.'},
  filters:{todo:'Dena',movil:'📱 Mugikorretik',rapido:'💻 Ordenagailua, azkar',pensar:'🧠 Kontzentratzeko',coche:'🚗 Autoan'},
@@ -310,11 +313,12 @@ const save=()=>{try{localStorage.setItem('ciudad-local',JSON.stringify(store))}c
 let DB=null;
 const stamp=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`};
 const rec=id=>{const v=store[id];return !v?null:typeof v==='string'?{e:v,t:''}:v};
-const saveOne=(id,v)=>{store[id]={e:v,t:stamp()};save();if(DB)DB.collection('acciones').doc(id).set({estado:v,cuando:store[id].t}).catch(()=>{})};
+const saveOne=(id,v,o)=>{store[id]={e:v,t:stamp()};if(o!=null)store[id].o=o;save();if(DB)DB.collection('acciones').doc(id).set(o!=null?{estado:v,cuando:store[id].t,opcion:o}:{estado:v,cuando:store[id].t}).catch(()=>{})};
 const stateOf=t=>{const v=rec(t.id);if(!v)return t.tipo;
  if(v.t&&C.actualizado&&v.t<String(C.actualizado).slice(0,16))return t.tipo;   /* los datos son más nuevos que el botón: mandan ellos */
  if(v.e==='manana'&&v.t.slice(0,10)<today)return t.tipo;                      /* «Mañana» solo esconde la tarea hasta mañana */
- return v.e};
+ return v.e==='elegida'?'marcha':v.e};
+const picked=t=>{const v=rec(t.id);return v&&v.e==='elegida'&&stateOf(t)==='marcha'?v.o:null};
 const waits=t=>['decidir','hacer','ok'].includes(stateOf(t));
 const toast=(m,undo)=>{const e=$('toast');e.innerHTML=esc(m)+(undo?`<button class="btn" id="undo" type="button">↶ ${L.undo}</button>`:'');e.style.display='block';
  if(undo)$('undo').onclick=()=>{delete store[undo];save();if(DB)DB.collection('acciones').doc(undo).delete().catch(()=>{});e.style.display='none';redraw()};
@@ -361,22 +365,26 @@ $('alist').innerHTML=ag.length?ag.map(e=>{const cls=agDay===today?(e.fin&&e.fin<
 $('aleg').innerHTML=cals.map(c=>`<span><i style="background:${esc(c.color)}"></i>${esc(c.n)}</span>`).join('');
 {const np=document.querySelectorAll('#alist .ev.past').length;if(np&&innerWidth<700){const a=document.querySelector('.ag');a.classList.add('compact');$('alist').insertAdjacentHTML('afterbegin',`<button class="btn q more" id="agmore" type="button">${L.earlier(np)}</button>`);$('agmore').onclick=()=>{a.classList.remove('compact');$('agmore').remove()}}}
 /* ===== personas ===== */
+const LOGO={slack:'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><g><rect x="2" y="8.6" width="8.6" height="3.2" rx="1.6" fill="#36C5F0"/><rect x="8.6" y="2" width="3.2" height="5.4" rx="1.6" fill="#36C5F0"/></g><g transform="rotate(90 12 12)"><rect x="2" y="8.6" width="8.6" height="3.2" rx="1.6" fill="#2EB67D"/><rect x="8.6" y="2" width="3.2" height="5.4" rx="1.6" fill="#2EB67D"/></g><g transform="rotate(180 12 12)"><rect x="2" y="8.6" width="8.6" height="3.2" rx="1.6" fill="#ECB22E"/><rect x="8.6" y="2" width="3.2" height="5.4" rx="1.6" fill="#ECB22E"/></g><g transform="rotate(270 12 12)"><rect x="2" y="8.6" width="8.6" height="3.2" rx="1.6" fill="#E01E5A"/><rect x="8.6" y="2" width="3.2" height="5.4" rx="1.6" fill="#E01E5A"/></g></svg>',
+ wa:'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2.2a9.8 9.8 0 0 0-8.4 14.9L2.3 21.8l4.8-1.3A9.8 9.8 0 1 0 12 2.2z" fill="#25D366"/><path d="M8.6 6.9c.3-.6.6-.6.9-.6h.7c.2 0 .5.1.6.4l.9 2.1c.1.3 0 .6-.2.8l-.6.7c-.2.2-.2.4 0 .6.8 1.3 1.8 2.3 3.1 3 .2.1.5.1.6-.1l.8-.9c.2-.2.5-.3.8-.2l2 .9c.3.1.4.3.4.6v.6c0 .6-.4 1.2-1 1.5-.7.3-1.6.4-2.8 0-2.3-.8-4.6-3.1-5.4-5.4-.4-1.2-.3-2.2.2-2.9z" fill="#fff"/></svg>'};
+const waLink=(n,t)=>'https://wa.me/'+String(n).replace(/\D/g,'')+(t?'?text='+encodeURIComponent(t):'');
 const contacts=x=>{const a=[];
- if(x.slack&&/^U[A-Z0-9]+$/.test(x.slack))a.push(['slack',`https://${encodeURIComponent(C.slack||'app')}.slack.com/team/${x.slack}`,'💬',L.slackT]);
+ if(x.slack&&/^U[A-Z0-9]+$/.test(x.slack))a.push(['slack',`https://${encodeURIComponent(C.slack||'app')}.slack.com/team/${x.slack}`,LOGO.slack,L.slackT]);
  if(x.mail)a.push(['mail','mailto:'+encodeURIComponent(x.mail),'✉️',L.mailT]);
- if(x.wa)a.push(['wa','https://wa.me/'+String(x.wa).replace(/\D/g,''),'🟢',L.waT]);
+ if(x.wa)a.push(['wa',waLink(x.wa),LOGO.wa,L.waT]);
  if(x.tel)a.push(['tel','tel:'+String(x.tel).replace(/[^\d+]/g,''),'📞',L.telT]);
  return `<span class="cx">${a.map(([k,h,i,t])=>`<a href="${esc(h)}" target="_blank" rel="noopener" title="${esc(t)}${x.prefiere===k?' · '+L.pref:''}" aria-label="${esc(t)}" class="${x.prefiere===k?'pref':''}">${i}</a>`).join('')}</span>`};
 const oweRows=x=>[...(x.debes||[]).map(c=>[c,'you']),...(x.teDebe||[]).map(c=>[c,'them'])]
- .map(([c,w])=>`<div><span class="ic">${w==='you'?'🫵':'⏳'}</span><span><b>${w==='you'?L.you:L.them} ${esc(x.n.split(' ')[0])}:</b> ${esc(c.t)}${late(c.fecha)}</span></div>`);
+ .map(([c,w])=>`<div><span class="ic">${w==='you'?'🫵':'⏳'}</span><span><b>${w==='you'?L.you:L.them} ${esc(x.n.split(' ')[0])}:</b> ${esc(c.t)}${late(c.fecha)}${w==='them'&&x.wa?` <a class="wrem" href="${esc(waLink(x.wa,L.waRemind(x.n.split(' ')[0],c.t)))}" target="_blank" rel="noopener">${LOGO.wa} ${L.remind}</a>`:''}</span></div>`);
 const perCard=(x,mini)=>`<div class="per"><div class="nm"><b>${esc(x.n)}</b><small>${esc(x.rol||'')}</small>${contacts(x)}</div>${oweRows(x).length?`<div class="ol">${oweRows(x).join('')}</div>`:''}${mini?'':`<a class="btn" href="${esc(ask(L.prepQ(x.n)+(x.ficha?` (${x.ficha})`:'')))}" target="_blank" rel="noopener">${L.prep}</a>`}</div>`;
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{const r=d.getBoundingClientRect();if(e.clientX&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))d.close()}));
 const dlg=$('dlg');$('dlgx').textContent=L.close;$('dlgx').onclick=()=>dlg.close();
 const openPer=id=>{const x=PE.find(y=>y.id===id);if(x){$('dlgc').innerHTML=perCard(x);dlg.showModal()}};
 $('alist').addEventListener('click',e=>{const b=e.target.closest('[data-per]');if(b)openPer(b.dataset.per)});
 /* ===== mapa de juego: una isla con caminos; mi casa en el centro, los proyectos alrededor y los equipos más fuera ===== */
 const W=1500,H=1100,CX=750,CY=550,IRX=690,IRY=500;
 const nP=P.length,nE=E.length;
-const RX1=nP>7?370:340,RY1=nP>7?285:262,RX2=575,RY2=392;
+const RX1=nP>7?370:340,RY1=nP>7?285:262,RX2=540,RY2=345;
 const pos={'':[CX,CY]};
 P.forEach((p,i)=>{const a=-Math.PI/2+i*2*Math.PI/Math.max(nP,1);pos[p.id]=[CX+RX1*Math.cos(a),CY+RY1*Math.sin(a)]});
 /* cada equipo va en el hueco entre dos proyectos, repartidos, para que su camino no pase por encima de ninguna casa */
@@ -402,11 +410,11 @@ const roads=()=>{const seg=ends.map(k=>{const[x,y]=pos[k];return `<path d="M${CX
  <path d="${blob(IRX+18,IRY+18,1)}" fill="var(--foam)" opacity=".75"/>
  <path d="${blob(IRX,IRY,1)}" fill="var(--sand)" stroke="var(--line)" stroke-width="4" stroke-linejoin="round"/>
  <path d="${blob(IRX-48,IRY-42,1.7)}" fill="url(#tl)"/>
- <g fill="none" stroke="var(--roadb)" stroke-width="50" stroke-linecap="round">${g}</g>
- <g fill="none" stroke="var(--road)" stroke-width="40" stroke-linecap="round">${g}</g>
- <g fill="none" stroke="rgba(255,255,255,.75)" stroke-width="3" stroke-dasharray="14 14">${g}</g>
- <circle cx="${CX}" cy="${CY}" r="118" fill="var(--road)" stroke="var(--roadb)" stroke-width="5"/>
- ${decor()}</svg>`};
+ <g class="old">${decor()}</g>
+ <image href="img/fondo-isla.webp" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice" onerror="this.remove()"/>
+ <g fill="none" stroke-linecap="square" stroke-linejoin="round"><g stroke="rgba(60,45,20,.28)" stroke-width="54" transform="translate(0 6)">${g}</g><g stroke="#b99a64" stroke-width="50">${g}</g><g stroke="#ecdcb4" stroke-width="40" stroke-dasharray="26 4">${g}</g></g>
+ <rect x="${CX-120}" y="${CY-95}" width="240" height="190" rx="10" fill="#ecdcb4" stroke="#b99a64" stroke-width="6"/>
+ <path d="M${CX-120} ${CY-30}H${CX+120}M${CX-120} ${CY+35}H${CX+120}M${CX-40} ${CY-95}V${CY+95}M${CX+40} ${CY-95}V${CY+95}" stroke="rgba(150,120,70,.35)" stroke-width="3"/></svg>`};
 const TW={home:220,team:200};
 const tile=(k,cls,img,label,color,n)=>{const[x,y]=pos[k];return {y,h:`<button class="tile ${cls}${sel===(k||null)?' sel':''}" data-p="${esc(k)}" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px" type="button" aria-label="${esc(label)}${n?` · ${n}`:''}"><span class="pic"><img src="img/${esc(img)}.webp" alt="" draggable="false">${n?`<span class="badge">${n}</span>`:''}</span></button>`,
  s:`<span class="sign${cls.includes('team')?' team':''}${sel===(k||null)?' sel':''}" data-p="${esc(k)}" aria-hidden="true" style="left:${x.toFixed(0)}px;top:${(y+(TW[cls.split(' ')[0]]||170)/2-6).toFixed(0)}px;background:${esc(color)};${cls.includes('team')?`border-color:${esc(color)}`:''}">${esc(label)}</span>`}};
@@ -459,7 +467,7 @@ const acts=t=>{const s=stateOf(t),a=[];
  if(s!=='hecho'){a.push(`<a class="btn y" href="${esc(ask(L.talkQ(t.t,proj(t.p).n)))}" target="_blank" rel="noopener">💬 ${L.talk}</a>`);
   if(s!=='marcha')a.push(`<button class="btn g" data-a="hecho" data-id="${esc(t.id)}" type="button">✓ ${L.done}</button>`,`<button class="btn" data-a="later" data-id="${esc(t.id)}" type="button">${L.later}</button>`,`<button class="btn q" data-a="no" data-id="${esc(t.id)}" type="button">${L.no}</button>`)}
  return `<div class="acts">${a.join('')}</div>`};
-const card=t=>{const p=proj(t.p);return `<article class="pc card${stateOf(t)==='hecho'?' donecard':''}" id="c-${esc(t.id)}" style="--c:${esc(p.color)}"><div class="top2"><span class="chipf" style="background:${esc(p.color)}">${esc(p.n)}</span>${t.fecha?`<span>${esc(t.fecha)}</span>`:''}${t.quien?`<span>· ${esc(t.quien)}</span>`:''}</div><h3>${esc(t.t)}</h3>${tags(t)}${t.det?`<div>${esc(t.det)}</div>`:''}${(t.opciones||[]).length&&stateOf(t)!=='hecho'?`<div class="opts">${t.opciones.map((o,i)=>`<a class="btn" href="${esc(ask(L.pickQ(t.t,o,proj(t.p).n)))}" target="_blank" rel="noopener">${i+1}) ${esc(o)}</a>`).join('')}<span class="help">${L.opensClaude}</span></div>`:''}${acts(t)}</article>`};
+const card=t=>{const p=proj(t.p);return `<article class="pc card${stateOf(t)==='hecho'?' donecard':''}" id="c-${esc(t.id)}" style="--c:${esc(p.color)}"><div class="top2"><span class="chipf" style="background:${esc(p.color)}">${esc(p.n)}</span>${t.fecha?`<span>${esc(t.fecha)}</span>`:''}${t.quien?`<span>· ${esc(t.quien)}</span>`:''}</div><h3>${esc(t.t)}</h3>${tags(t)}${t.det?`<div>${esc(t.det)}</div>`:''}${picked(t)!=null?`<div class="chosen">✓ ${L.chosen}: <b>${esc(picked(t))}</b><br><small>${L.nextRound}</small> <button class="lnk" data-unpick="${esc(t.id)}" type="button">${L.change}</button></div>`:(t.opciones||[]).length&&stateOf(t)!=='hecho'?`<div class="opts">${t.opciones.map((o,i)=>`<button class="btn" data-pick="${i}" data-id="${esc(t.id)}" type="button">${i+1}) ${esc(o)}</button>`).join('')}<span class="help">${L.pickHelp}</span></div>`:''}${acts(t)}</article>`};
 const addBox=(label,ph)=>`<div style="margin-top:10px"><span class="lbl">${label}</span><div class="here"><input id="aq" placeholder="${ph||L.addP}" aria-label="${esc(label)}"><a class="btn b" id="aqb" href="#" target="_blank" rel="noopener">${L.note} ↗</a></div><span class="help">${L.opensClaude}</span></div>`;
 const wireAdd=q=>{const upd=()=>{const v=$('aq').value.trim();$('aqb').href=v?ask(q(v)):'#'};$('aq').oninput=upd;$('aq').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();upd();$('aqb').click()}};$('aqb').onclick=e=>{if(!$('aq').value.trim()){e.preventDefault();$('aq').focus()}}};
 const drawInbox=()=>{
@@ -480,7 +488,10 @@ const drawInbox=()=>{
 };
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){tab=b.dataset.t;drawInbox()}});
 $('filt').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){flt=b.dataset.f;drawInbox()}});
-$('cards').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const t=T.find(x=>x.id===b.dataset.id);if(!t)return;
+$('cards').addEventListener('click',e=>{const pk=e.target.closest('[data-pick]'),up=e.target.closest('[data-unpick]');
+ if(pk){const t=T.find(x=>x.id===pk.dataset.id);if(!t)return;const o=t.opciones[+pk.dataset.pick];saveOne(t.id,'elegida',o);toast(L.pickDone(o),t.id);redraw();return}
+ if(up){delete store[up.dataset.unpick];save();if(DB)DB.collection('acciones').doc(up.dataset.unpick).delete().catch(()=>{});redraw();return}
+ const b=e.target.closest('[data-a]');if(!b)return;const t=T.find(x=>x.id===b.dataset.id);if(!t)return;
  saveOne(t.id,({hecho:'hecho',no:'descartada',later:'manana'})[b.dataset.a]);toast(L.local,t.id);redraw()});
 /* ir de un punto de arriba a su tarjeta */
 const goTo=id=>{const t=T.find(x=>x.id===id);if(!t)return;if(!TABS.includes(stateOf(t))){toast(L.local);return}sel=t.p;tab=TABS.includes(stateOf(t))?stateOf(t):'hecho';flt='todo';drawMap();drawInbox();focus(t.p);
@@ -500,7 +511,7 @@ $('fab').onclick=()=>{$('dlgc').innerHTML=`<h2>${L.fbT}</h2><p>${L.fbP}</p><text
  $('fbgo').onclick=e=>{if(!$('fbt').value.trim()){e.preventDefault();$('fbt').focus()}else setTimeout(()=>dlg.close(),300)}};
 /* ===== botones guardados en la página de Claude (el cierre los recoge) ===== */
 const hookDb=async()=>{try{if(!window.claude?.use)return;const db=await claude.use('db');if(!db)return;DB=db;
- db.collection('acciones').onSnapshot(q=>{let ch=false;q.docs.forEach(d=>{const x=d.data()||{},v=x.estado;if(v&&rec(d.id)?.e!==v){store[d.id]={e:v,t:String(x.cuando||'').slice(0,16)};ch=true}});if(ch){save();drawMap();drawInbox();drawImp()}},()=>{})}catch(e){}};
+ db.collection('acciones').onSnapshot(q=>{let ch=false;q.docs.forEach(d=>{const x=d.data()||{},v=x.estado;if(v&&rec(d.id)?.e!==v){store[d.id]={e:v,t:String(x.cuando||'').slice(0,16)};if(x.opcion!=null)store[d.id].o=x.opcion;ch=true}});if(ch){save();drawMap();drawInbox();drawImp()}},()=>{})}catch(e){}};
 /* ===== vista sencilla (sin isla), para quien la prefiera ===== */
 let vista=(()=>{try{return localStorage.getItem('ciudad-vista')}catch(e){return null}})()||per.vista||'isla';
 const setV=v=>{document.body.classList.toggle('sobria',v==='sobria');$('vista').textContent=v==='sobria'?L.island:L.sober;try{localStorage.setItem('ciudad-vista',v)}catch(e){};if(v!=='sobria')setTimeout(()=>fit(),0)};

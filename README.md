@@ -20,6 +20,7 @@ inventados). Es la misma página que tendrás tú, con tus datos.
 - `/ciudad:apuntar <lo que sea>` — se clasifica solo
 - `/ciudad:parte` — cada mañana
 - `/ciudad:despues-reunion` — al salir de una reunión
+- `/ciudad:ronda` — cada hora, sola si quieres: hace lo que elegiste en tu página y la pone al día
 - `/ciudad:cierre` — al acabar el día
 - `/ciudad:feedback` — cuéntale a Júls qué no te encaja (con captura y dictado)
 

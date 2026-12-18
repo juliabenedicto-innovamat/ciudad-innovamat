@@ -44,7 +44,7 @@ window.CASA={
  slack:'app',
  personas:[
   {id:'marc-soler',n:'Marc Soler',rol:'Head of Customer Success',prefiere:'slack',slack:'U000EJEMPLO1',mail:'marc@example.com',debes:[{t:'Informe trimestral de escuelas',fecha:d(-2)}],teDebe:[]},
-  {id:'laia-roca',n:'Laia Roca',rol:'Didáctica',equipo:'learning',prefiere:'slack',slack:'U000EJEMPLO2',mail:'laia@example.com',debes:[],teDebe:[{t:'Material de la sesión de familias',fecha:d(-4),tarea:'e5'}]},
+  {id:'laia-roca',n:'Laia Roca',rol:'Didáctica',equipo:'learning',prefiere:'slack',slack:'U000EJEMPLO2',mail:'laia@example.com',wa:'+34600000000',debes:[],teDebe:[{t:'Material de la sesión de familias',fecha:d(-4),tarea:'e5'}]},
   {id:'pere-vidal',n:'Pere Vidal',rol:'Director de la escuela Montseny',prefiere:'mail',mail:'pere@example.com',tel:'+34600000000',debes:[],teDebe:[]},
   {id:'ona-serra',n:'Ona Serra',rol:'Product Manager',equipo:'producto',prefiere:'slack',slack:'U000EJEMPLO3',debes:[],teDebe:[]},
   {id:'jordi-pons',n:'Jordi Pons',rol:'Planificación de supply',equipo:'supply',prefiere:'mail',mail:'jordi@example.com',debes:[],teDebe:[{t:'Fecha de entrega de manipulativos',fecha:d(-1)}]}

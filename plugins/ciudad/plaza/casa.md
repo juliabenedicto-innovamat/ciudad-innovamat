@@ -94,7 +94,7 @@ window.CASA={
    equipo:'learning',                  // opcional: sale también al tocar ese equipo en el mapa
    det:'detalle corto', donde:'movil'|'ordenador'|'coche', cabeza:'rapida'|'pensar', tiempo:'2 min'|'15 min'|'1 h+',
    fecha:'jueves', quien:'Nombre', enlace:'https://…', donde_abrir:'Doc'|'Gmail'|'Hoja'…,
-   opciones:['…','…']}],               // en «decidir»: cada opción es un botón que abre Claude con la elección escrita
+   opciones:['…','…']}],               // en «decidir»: cada opción es un botón; al tocarla queda apuntada y la próxima ronda la hace
  slack:'innovamatespacio',             // subdominio de Slack para los enlaces a personas
  personas:[{id:'nombre-apellido', n:'Nombre Apellido', rol:'…', equipo:'learning',   // equipo: texto o lista
    ficha:'personas/<id>.md', prefiere:'slack'|'mail'|'wa'|'tel',
@@ -128,12 +128,13 @@ Carpetas sin espacios ni tildes, en minúsculas con guiones: `escuela-sant-jordi
 La casa se ve en una **página de Claude** (artifact) solo suya: se abre en el ordenador y en el móvil.
 Los `.md` siguen siendo la fuente de verdad; la página solo los enseña.
 - **Crear (mudanza):** con el conector de artifacts, publica `casa/casa.html` como `index.html`, `casa/datos.js`
-  e `img/<nombre>.webp` (solo el avatar, `casa-home`, `casa-obras`, `casa-oficina` y las casas y edificios que use).
+  e `img/<nombre>.webp` (solo el avatar, `fondo-isla`, `casa-home`, `casa-obras`, `casa-oficina` y las casas y edificios que use).
   Título: «La ciudad de <nombre>», icono `home`, contrato `0.2.111`. Después, declara la base de datos:
   `capabilities: {db: {rules: [{path: "acciones", read: "admin", write: "admin"}]}}`.
   Apunta en `CLAUDE.md` (o `ciudad.md`): `Página de la casa: <url> · slug <slug> · versión <ciudad-version>`.
-- **Actualizar (parte, apuntar, después de reunión, cierre):** antes, lee la colección `acciones` de la página
-  (`db_list`) y pasa a la bandeja lo que la persona marcó (hecho, mañana, no hace falta). Luego rehaz `casa/datos.js`, mira la versión con
+- **Actualizar (ronda, parte, apuntar, después de reunión, cierre):** antes, lee la colección `acciones` de la página
+  (`db_list`) y pasa a la bandeja lo que la persona marcó (hecho, mañana, no hace falta; lo `elegida`, como dice
+  `/ciudad:ronda`). Luego rehaz `casa/datos.js`, mira la versión con
   `get_artifact` y vuelve a publicar `datos.js` (el resto se queda). Da el enlace a la persona.
 - **Mejoras para todo el mundo (se ponen solas):** la plantilla lleva `<meta name="ciudad-version" content="X.Y.Z">`.
   Cada vez que actualices la página, compara esa línea de `plantilla/casa.html` (la del plugin, que se actualiza
@@ -142,5 +143,10 @@ Los `.md` siguen siendo la fuente de verdad; la página solo los enseña.
   versión nueva en `CLAUDE.md` y di en una línea «Tu casa se ha puesto al día (versión X.Y.Z)». Nunca toques el
   `datos.js` de otra persona ni copies datos entre casas.
 - **Botones de la página** (Hecho, Mañana, No hace falta) se guardan en la colección `acciones` de la página:
-  un documento por tarea `{estado: hecho|manana|descartada, cuando}`. Los recoge el cierre.
+  un documento por tarea `{estado: hecho|manana|descartada|elegida, cuando, opcion?}`. Las opciones de «Te toca
+  decidir» son botones: al tocar una, se guarda `elegida` con su `opcion` y la tarjeta pasa a «En marcha» («Claude
+  lo hace en tu próxima ronda»). Los recoge la **ronda** (`/ciudad:ronda`) o, si no hay rondas, el parte o el cierre.
+- **WhatsApp:** si una persona tiene `wa:'+34…'` (su móvil de empresa), sale el logo de WhatsApp y, en lo que te
+  debe, «Recuérdaselo» con el mensaje ya escrito (`wa.me`): la persona pulsa enviar. Claude nunca envía WhatsApp.
+- Los popups se cierran al tocar fuera (o con Esc).
 - Nunca la compartas con nadie: es privada. Si no hay conector de artifacts, abre `casa/casa.html` en local.
